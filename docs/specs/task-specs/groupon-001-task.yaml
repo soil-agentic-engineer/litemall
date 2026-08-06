@@ -1,0 +1,158 @@
+# 任务拆分：团购（Groupon）
+# 关联：PRD-groupon-001.md / story-map/groupon-story-map.md / acceptance-criteria/groupon-001-AC.md
+# 字段：id, title, type(design|backend|frontend|test), req(对应PRD需求), ac(对应验收标准),
+#       moscow, kano, release, estimate(人日), deps(依赖任务id), owner, status
+meta:
+  feature_id: groupon-001
+  prd: PRD-groupon-001.md
+  release_mvp: v1.0.0
+  release_next: v1.1.0
+
+tasks:
+  - id: T-01
+    title: 团购领域模型与常量定义（GrouponConstant 状态枚举、表结构确认）
+    type: design
+    req: REQ-1
+    ac: [AC-01]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 1
+    deps: []
+    owner: Tech Lead
+    status: pending
+
+  - id: T-02
+    title: 后台团购规则 CRUD（create/list/update/delete）与重复商品校验
+    type: backend
+    req: REQ-1, REQ-2
+    ac: [AC-01, AC-02, AC-03, AC-04]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 3
+    deps: [T-01]
+    owner: Backend
+    status: pending
+
+  - id: T-03
+    title: 后台团购活动记录查询（listRecord 含参团明细）
+    type: backend
+    req: REQ-3
+    ac: [AC-05]
+    moscow: Should
+    kano: Performance
+    release: v1.0.0
+    estimate: 1.5
+    deps: [T-01]
+    owner: Backend
+    status: pending
+
+  - id: T-04
+    title: 团购规则过期定时任务（GrouponRuleExpiredTask 注册与执行）
+    type: backend
+    req: REQ-10
+    ac: [AC-14]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 1.5
+    deps: [T-02]
+    owner: Backend
+    status: pending
+
+  - id: T-05
+    title: 下单团购校验与优惠价计算（submit 内 grouponRulesId/linkId 处理）
+    type: backend
+    req: REQ-7, REQ-11
+    ac: [AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 3
+    deps: [T-01]
+    owner: Backend
+    status: pending
+
+  - id: T-06
+    title: 成团状态流转逻辑（countGroupon 达标 → STATUS_SUCCEED）
+    type: backend
+    req: REQ-8
+    ac: [AC-13]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 1.5
+    deps: [T-05]
+    owner: Backend
+    status: pending
+
+  - id: T-07
+    title: 小程序团购列表/详情接口与页面（groupon/list、商品团购价展示）
+    type: frontend
+    req: REQ-4
+    ac: [AC-06]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 3
+    deps: [T-02]
+    owner: Frontend
+    status: pending
+
+  - id: T-08
+    title: 小程序开团/参团流程与下单联动
+    type: frontend
+    req: REQ-5, REQ-6
+    ac: [AC-07, AC-08]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 3
+    deps: [T-05, T-07]
+    owner: Frontend
+    status: pending
+
+  - id: T-09
+    title: 小程序"我的团购"与团购详情页（参团成员/进度）
+    type: frontend
+    req: REQ-9
+    ac: [AC-08, AC-13]
+    moscow: Must
+    kano: Performance
+    release: v1.0.0
+    estimate: 2
+    deps: [T-08]
+    owner: Frontend
+    status: pending
+
+  - id: T-10
+    title: 团购分享海报/小程序码（QCode）
+    type: frontend
+    req: REQ-12
+    ac: [AC-15]
+    moscow: Could
+    kano: Excitement
+    release: v1.1.0
+    estimate: 2
+    deps: [T-08]
+    owner: Frontend
+    status: deferred
+
+  - id: T-11
+    title: 团购端到端测试用例（覆盖 AC-01~AC-14）
+    type: test
+    req: REQ-1~REQ-11
+    ac: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14]
+    moscow: Must
+    kano: Basic
+    release: v1.0.0
+    estimate: 4
+    deps: [T-02, T-03, T-04, T-05, T-06, T-07, T-08, T-09]
+    owner: QA
+    status: pending
+
+# 依赖说明：
+# - T-05 复用 T-01 常量与 T-02 的 rules 服务；成团 T-06 依赖下单 T-05。
+# - 前端 T-07/T-08/T-09 依赖后端接口就绪。
+# - T-11 为 E2E 回归，须在所有 Must 后端/前端任务完成后执行。
