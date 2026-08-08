@@ -24,7 +24,7 @@ last_updated: 2026-08-06
 | PRD（产品需求文档） | `PRD-groupon-001.md` | PM/PO（①） | baseline |
 | 用户故事地图 | `story-map/groupon-story-map.md` | PM/PO | draft（已完成内容） |
 | 验收标准集 `acceptance_criteria` | `acceptance-criteria/groupon-001-AC.md` | PM/PO（①） | draft（已完成内容） |
-| 结构化任务规格 `TASK-*.yaml` | `task-specs/groupon-001-task.yaml` | PM/PO（Gate 1） | draft（已完成内容） |
+| 结构化任务规格 `TASK-*.yaml` | `task-specs/groupon-001-task.yaml` | PM/PO（Gate 1） | draft（已按 TASK-template.yaml 单文档结构产出，含 why/what/out 草稿 + agent_hint） |
 
 ## 状态与 Gate 1
 

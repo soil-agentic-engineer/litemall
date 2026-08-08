@@ -1,158 +1,243 @@
-# 任务拆分：团购（Groupon）
-# 关联：PRD-groupon-001.md / story-map/groupon-story-map.md / acceptance-criteria/groupon-001-AC.md
-# 字段：id, title, type(design|backend|frontend|test), req(对应PRD需求), ac(对应验收标准),
-#       moscow, kano, release, estimate(人日), deps(依赖任务id), owner, status
-meta:
-  feature_id: groupon-001
-  prd: PRD-groupon-001.md
-  release_mvp: v1.0.0
-  release_next: v1.1.0
+---
+id: TASK-groupon-001
+title: 团购（Groupon）功能任务拆分包
+status: draft
+phase: Spec
+owner: PM/PO（Gate 1 审批）
+related_docs:
+  - ../PRD-groupon-001.md
+  - ../story-map/groupon-story-map.md
+  - ../acceptance-criteria/groupon-001-AC.md
+  - ../../spec/TASK-template.yaml
+last_updated: 2026-08-07
+---
 
-tasks:
-  - id: T-01
-    title: 团购领域模型与常量定义（GrouponConstant 状态枚举、表结构确认）
-    type: design
-    req: REQ-1
-    ac: [AC-01]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 1
-    deps: []
-    owner: Tech Lead
-    status: pending
+---
 
-  - id: T-02
-    title: 后台团购规则 CRUD（create/list/update/delete）与重复商品校验
-    type: backend
-    req: REQ-1, REQ-2
-    ac: [AC-01, AC-02, AC-03, AC-04]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 3
-    deps: [T-01]
-    owner: Backend
-    status: pending
+## T-01 团购领域模型与常量定义
+---
+id: T-01
+title: 团购领域模型与常量定义（GrouponConstant 状态枚举、表结构确认）
+status: draft
+phase: Spec
+owner: Tech Lead（R）/ PM/PO（A）
+related_docs:
+  - ../PRD-groupon-001.md#8
+  - ../acceptance-criteria/groupon-001-AC.md#ac-01
+last_updated: 2026-08-07
+---
+why: （草稿）团购的"规则状态"与"活动状态"枚举是所有后端逻辑与校验的前提，需先统一语义，避免后续任务各自定义。
+what: （草稿）确认/梳理 GrouponConstant 中 RULE_STATUS_ON/DOWN_ADMIN/DOWN_EXPIRE 与 STATUS_NONE/ON/SUCCEED/FAIL 的语义，对齐 DB 表 litemall_groupon_rules / litemall_groupon 字段。
+out: （草稿）一份明确的枚举定义与表字段映射，供 T-02~T-06 复用；无需交付可运行代码（属 design 类）。
+agent_hint: |
+  type=design; req=REQ-1; ac=AC-01; moscow=Must; kano=Basic; release=v1.0.0; estimate=1d; deps=[]; owner=Tech Lead
+  参考既有实现：litemall-db/.../db/util/GrouponConstant.java
 
-  - id: T-03
-    title: 后台团购活动记录查询（listRecord 含参团明细）
-    type: backend
-    req: REQ-3
-    ac: [AC-05]
-    moscow: Should
-    kano: Performance
-    release: v1.0.0
-    estimate: 1.5
-    deps: [T-01]
-    owner: Backend
-    status: pending
+---
 
-  - id: T-04
-    title: 团购规则过期定时任务（GrouponRuleExpiredTask 注册与执行）
-    type: backend
-    req: REQ-10
-    ac: [AC-14]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 1.5
-    deps: [T-02]
-    owner: Backend
-    status: pending
+## T-02 后台团购规则 CRUD 与重复商品校验
+---
+id: T-02
+title: 后台团购规则 CRUD（create/list/update/delete）与重复商品校验
+status: draft
+phase: Spec
+owner: Backend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-01
+  - ../acceptance-criteria/groupon-001-AC.md#ac-02
+  - ../acceptance-criteria/groupon-001-AC.md#ac-03
+  - ../acceptance-criteria/groupon-001-AC.md#ac-04
+last_updated: 2026-08-07
+---
+why: （草稿）运营必须能创建/查询/编辑/下线团购规则；同一商品禁止重复规则，否则价格歧义。
+what: （草稿）实现 /admin/groupon 的 create/list/update/delete；create 时 countByGoodsId>0 返回 GROUPON_GOODS_EXISTED；update 仅 RULE_STATUS_ON 可改，否则 GROUPON_GOODS_OFFLINE。
+out: （草稿）后台团购规则管理接口与 DB 落库，单测覆盖 AC-01~AC-04 错误分支。
+agent_hint: |
+  type=backend; req=REQ-1,REQ-2; ac=AC-01,AC-02,AC-03,AC-04; moscow=Must; kano=Basic; release=v1.0.0; estimate=3d; deps=[T-01]; owner=Backend
+  参考：litemall-admin-api/.../admin/web/AdminGrouponController.java
 
-  - id: T-05
-    title: 下单团购校验与优惠价计算（submit 内 grouponRulesId/linkId 处理）
-    type: backend
-    req: REQ-7, REQ-11
-    ac: [AC-07, AC-08, AC-09, AC-10, AC-11, AC-12]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 3
-    deps: [T-01]
-    owner: Backend
-    status: pending
+---
 
-  - id: T-06
-    title: 成团状态流转逻辑（countGroupon 达标 → STATUS_SUCCEED）
-    type: backend
-    req: REQ-8
-    ac: [AC-13]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 1.5
-    deps: [T-05]
-    owner: Backend
-    status: pending
+## T-03 后台团购活动记录查询
+---
+id: T-03
+title: 后台团购活动记录查询（listRecord 含参团明细）
+status: draft
+phase: Spec
+owner: Backend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-05
+last_updated: 2026-08-07
+---
+why: （草稿）运营需复盘每个团购的开团与参团情况，是运营闭环的 Should 级能力。
+what: （草稿）实现 /admin/groupon/listRecord，返回每条开团及其 subGroupons、rules、goods 关联数据。
+out: （草稿）活动记录查询接口，返回结构含参团明细，覆盖 AC-05。
+agent_hint: |
+  type=backend; req=REQ-3; ac=AC-05; moscow=Should; kano=Performance; release=v1.0.0; estimate=1.5d; deps=[T-01]; owner=Backend
 
-  - id: T-07
-    title: 小程序团购列表/详情接口与页面（groupon/list、商品团购价展示）
-    type: frontend
-    req: REQ-4
-    ac: [AC-06]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 3
-    deps: [T-02]
-    owner: Frontend
-    status: pending
+---
 
-  - id: T-08
-    title: 小程序开团/参团流程与下单联动
-    type: frontend
-    req: REQ-5, REQ-6
-    ac: [AC-07, AC-08]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 3
-    deps: [T-05, T-07]
-    owner: Frontend
-    status: pending
+## T-04 团购规则过期定时任务
+---
+id: T-04
+title: 团购规则过期定时任务（GrouponRuleExpiredTask 注册与执行）
+status: draft
+phase: Spec
+owner: Backend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-14
+last_updated: 2026-08-07
+---
+why: （草稿）过期规则若不自动下线，用户仍可按过期价下单，造成资损与体验问题。
+what: （草稿）创建规则成功后注册定时任务；GrouponRuleExpiredTask 在 expireTime 到点将规则置 RULE_STATUS_DOWN_EXPIRE。
+out: （草稿）过期自动下线能力，覆盖 AC-14（可缩短延迟或手动触发验证）。
+agent_hint: |
+  type=backend; req=REQ-10; ac=AC-14; moscow=Must; kano=Basic; release=v1.0.0; estimate=1.5d; deps=[T-02]; owner=Backend
 
-  - id: T-09
-    title: 小程序"我的团购"与团购详情页（参团成员/进度）
-    type: frontend
-    req: REQ-9
-    ac: [AC-08, AC-13]
-    moscow: Must
-    kano: Performance
-    release: v1.0.0
-    estimate: 2
-    deps: [T-08]
-    owner: Frontend
-    status: pending
+---
 
-  - id: T-10
-    title: 团购分享海报/小程序码（QCode）
-    type: frontend
-    req: REQ-12
-    ac: [AC-15]
-    moscow: Could
-    kano: Excitement
-    release: v1.1.0
-    estimate: 2
-    deps: [T-08]
-    owner: Frontend
-    status: deferred
+## T-05 下单团购校验与优惠价计算
+---
+id: T-05
+title: 下单团购校验与优惠价计算（submit 内 grouponRulesId/linkId 处理）
+status: draft
+phase: Spec
+owner: Backend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-07
+  - ../acceptance-criteria/groupon-001-AC.md#ac-08
+  - ../acceptance-criteria/groupon-001-AC.md#ac-09
+  - ../acceptance-criteria/groupon-001-AC.md#ac-10
+  - ../acceptance-criteria/groupon-001-AC.md#ac-11
+  - ../acceptance-criteria/groupon-001-AC.md#ac-12
+last_updated: 2026-08-07
+---
+why: （草稿）团购价值（优惠价）与防刷底线（过期/满员/重复/自参拦截）都在下单环节，是成团闭环的核心。
+what: （草稿）WxOrderService.submit 处理 grouponRulesId/linkId：校验规则存在/未过期/未下线；参团校验人数未满、未重复参团、非自己开的团；团购价 = price - discount 写入 order.grouponPrice。
+out: （草稿）下单团购逻辑与单测，覆盖 AC-07~AC-12（含全部拦截分支）。
+agent_hint: |
+  type=backend; req=REQ-7,REQ-11; ac=AC-07,AC-08,AC-09,EC-10,AC-11,AC-12; moscow=Must; kano=Basic; release=v1.0.0; estimate=3d; deps=[T-01]; owner=Backend
+  参考：litemall-wx-api/.../wx/service/WxOrderService.java
 
-  - id: T-11
-    title: 团购端到端测试用例（覆盖 AC-01~AC-14）
-    type: test
-    req: REQ-1~REQ-11
-    ac: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11, AC-12, AC-13, AC-14]
-    moscow: Must
-    kano: Basic
-    release: v1.0.0
-    estimate: 4
-    deps: [T-02, T-03, T-04, T-05, T-06, T-07, T-08, T-09]
-    owner: QA
-    status: pending
+---
 
-# 依赖说明：
-# - T-05 复用 T-01 常量与 T-02 的 rules 服务；成团 T-06 依赖下单 T-05。
-# - 前端 T-07/T-08/T-09 依赖后端接口就绪。
-# - T-11 为 E2E 回归，须在所有 Must 后端/前端任务完成后执行。
+## T-06 成团状态流转逻辑
+---
+id: T-06
+title: 成团状态流转逻辑（countGroupon 达标 → STATUS_SUCCEED）
+status: draft
+phase: Spec
+owner: Backend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-13
+last_updated: 2026-08-07
+---
+why: （草稿）参团人数达标后需将团长与参团记录标记为成团，是团购成败的最终判定。
+what: （草稿）countGroupon(grouponLinkId) >= discountMember - 1 时，将对应 groupon 记录 status 置 STATUS_SUCCEED。
+out: （草稿）成团判定逻辑与单测，覆盖 AC-13。
+agent_hint: |
+  type=backend; req=REQ-8; ac=AC-13; moscow=Must; kano=Basic; release=v1.0.0; estimate=1.5d; deps=[T-05]; owner=Backend
+
+---
+
+## T-07 小程序团购列表/详情与商品团购价展示
+---
+id: T-07
+title: 小程序团购列表/详情接口与页面（groupon/list、商品团购价展示）
+status: draft
+phase: Spec
+owner: Frontend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-06
+last_updated: 2026-08-07
+---
+why: （草稿）用户需先"发现"团购，才能开团/参团；商品页的团购价与成团人数是转化入口。
+what: （草稿）小程序团购列表/详情接口调用与页面渲染，商品详情展示团购价与 discountMember。
+out: （草稿）前端页面与接口联调，覆盖 AC-06。
+agent_hint: |
+  type=frontend; req=REQ-4; ac=AC-06; moscow=Must; kano=Basic; release=v1.0.0; estimate=3d; deps=[T-02]; owner=Frontend
+
+---
+
+## T-08 小程序开团/参团流程与下单联动
+---
+id: T-08
+title: 小程序开团/参团流程与下单联动
+status: draft
+phase: Spec
+owner: Frontend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-07
+  - ../acceptance-criteria/groupon-001-AC.md#ac-08
+last_updated: 2026-08-07
+---
+why: （草稿）开团与参团是拼团闭环的用户侧动作，须与下单接口（T-05）联动。
+what: （草稿）购物车结算页支持选择团购规则；开团不传 grouponLinkId，参团传团长团 ID；下单后提示开团/参团结果。
+out: （草稿）前端开团/参团交互，覆盖 AC-07、AC-08。
+agent_hint: |
+  type=frontend; req=REQ-5,REQ-6; ac=AC-07,AC-08; moscow=Must; kano=Basic; release=v1.0.0; estimate=3d; deps=[T-05,T-07]; owner=Frontend
+
+---
+
+## T-09 小程序"我的团购"与团购详情页
+---
+id: T-09
+title: 小程序"我的团购"与团购详情页（参团成员/进度）
+status: draft
+phase: Spec
+owner: Frontend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-08
+  - ../acceptance-criteria/groupon-001-AC.md#ac-13
+last_updated: 2026-08-07
+---
+why: （草稿）用户需感知自己开的团/参的团及其成团进度，是留存与复访的基础。
+what: （草稿）"我的团购"列表（区分开团/参团与状态），团购详情页展示参团成员与进度。
+out: （草稿）前端两个页面，覆盖 AC-08、AC-13 的展示侧。
+agent_hint: |
+  type=frontend; req=REQ-9; ac=AC-08,AC-13; moscow=Must; kano=Performance; release=v1.0.0; estimate=2d; deps=[T-08]; owner=Frontend
+
+---
+
+## T-10 团购分享海报/小程序码
+---
+id: T-10
+title: 团购分享海报/小程序码（QCode）
+status: draft
+phase: Spec
+owner: Frontend（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md#ac-15
+last_updated: 2026-08-07
+---
+why: （草稿）分享物料提升传播裂变，但缺失不影响成团，属 Excitement/Could，放到 v1.1.0。
+what: （草稿）开团后生成小程序码/海报，供用户分享。
+out: （草稿）分享物料能力，覆盖 AC-15（v1.1.0 预留）。
+agent_hint: |
+  type=frontend; req=REQ-12; ac=AC-15; moscow=Could; kano=Excitement; release=v1.1.0; estimate=2d; deps=[T-08]; owner=Frontend; status=deferred
+
+---
+
+## T-11 团购端到端测试用例
+---
+id: T-11
+title: 团购端到端测试用例（覆盖 AC-01~AC-14）
+status: draft
+phase: Spec
+owner: QA（R）/ PM/PO（A）
+related_docs:
+  - ../acceptance-criteria/groupon-001-AC.md
+last_updated: 2026-08-07
+---
+why: （草稿）需 E2E 回归验证整条团购链路（配置→开团→参团→成团→过期）在真实环境下可测通过。
+what: （草稿）编写覆盖 AC-01~AC-14 的端到端用例，含过期/满员/重复参团等负向分支。
+out: （草稿）可执行的 E2E 测试套件与报告，作为 Gate 2 依据。
+agent_hint: |
+  type=test; req=REQ-1~REQ-11; ac=AC-01~AC-14; moscow=Must; kano=Basic; release=v1.0.0; estimate=4d; deps=[T-02,T-03,T-04,T-05,T-06,T-07,T-08,T-09]; owner=QA
+
+---
+
+# 依赖总览（供 PM 参考，非模板字段）
+# T-05 复用 T-01 常量与 T-02 的 rules 服务；成团 T-06 依赖下单 T-05。
+# 前端 T-07/T-08/T-09 依赖后端接口就绪；T-11 须在所有 Must 后端/前端任务完成后执行。
+# v1.0.0(MVP) = T-01~T-09 + T-11；v1.1.0 = T-10。
