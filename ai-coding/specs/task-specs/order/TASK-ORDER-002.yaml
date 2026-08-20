@@ -1,0 +1,41 @@
+# TASK-ORDER-002.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-ORDER-002
+  title: 订单生命周期管理（取消/收货/删除/评价）
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-ORDER-001.md
+    - AC-ORDER-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 订单状态机 11 态下"能做什么"必须系统说了算（PRD GOAL-2）：每态返回明确可执行操作集合（IMP-2），取消必须回收库存与优惠券（IMP-3），评价必须有窗口与重复拦截（IMP-4）。
+  what: 提供订单列表/详情（含 handleOption 可执行操作映射）、cancel（101→102 恢复库存+返还券）、confirm（301→401）、delete（102/103/203/401/402 逻辑删含售后）、comment（401/402 且 7 天窗口内，star 0~5；已评 726、过期 727 拦截）。
+  out: 各状态可执行操作映射 100% 符合 AC-10 表格；取消恢复库存与券（AC-6）；确认收货记录 confirmTime（AC-7）；非终态删除被拦截（AC-8）；评价三场景（成功/726/727）语义正确（AC-9）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-4, REQ-5, REQ-6, REQ-7, REQ-8]
+  acceptance_ref: [AC-6, AC-7, AC-8, AC-9, AC-10]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 状态机与可执行操作在 litemall-db/util/OrderUtil.java（build 方法按 orderStatus 输出 handleOption）；所有接口先校验订单归属 userId。评价发布后联动商品详情评论区（CATALOG 特性 comment 数据）。
+  context_sources:
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/util/OrderUtil.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxOrderController.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

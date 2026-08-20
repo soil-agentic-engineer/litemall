@@ -1,0 +1,40 @@
+# TASK-PROMO-002.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-PROMO-002
+  title: 兑换码兑换优惠券
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-PROMO-001.md
+    - AC-PROMO-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 兑换码是线下渠道（地推/包裹卡/合作方）导流线上发券的唯一入口（PRD GOAL-1 的分发类型 2），无效码必须明确拦截（742）防止误解与客诉。
+  what: 提供 POST /wx/coupon/exchange（code → 用户券），仅对 type=2 的兑换码型券生效；code 不存在或失效返回 742。
+  out: 有效码兑换生成可用用户券（状态 0），无效码返回 742（AC-2）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-3]
+  acceptance_ref: [AC-2]
+  priority:
+    kano: Performance
+    moscow: Should
+  target_release: v1.1.0
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: exchange 与 receive 共用 WxCouponController；兑换成功后的用户券生成路径与领取一致，复用有效期初始化逻辑（timeType 0 相对/1 绝对）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxCouponController.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

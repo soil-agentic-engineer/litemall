@@ -1,0 +1,42 @@
+# TASK-ORDER-003.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-ORDER-003
+  title: 订单超时自动化（30 分钟取消 / 7 天收货 / 7 天评价窗口）
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-ORDER-001.md
+    - AC-ORDER-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 订单挂单治理全自动化（PRD GOAL-3）：未付订单 30 分钟自动取消回收库存与券（IMP-3）；忘收货/忘评价由系统兜底（IMP-4），零人工干预。
+  what: ① 未付订单延迟队列：下单注册任务（延迟=配置 litemall_order_unpaid 默认 30 分钟），支付成功移除，到期仍 101 则置 103 并恢复库存/返还券，服务重启由启动补偿重建；② 每日 3 点 Job 将 shipTime 超过 7 天（litemall_order_unconfirm）的 301 订单置 402；③ 每日 4 点 Job 将 confirmTime 超过 7 天（litemall_order_comment）的订单商品评价标记置过期。
+  out: 三条自动化规则的触发条件、状态变迁与回收动作全部符合 AC-11（含重启补偿不丢任务）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-9, REQ-10, REQ-11]
+  acceptance_ref: [AC-11]
+  priority:
+    kano: Performance
+    moscow: Must    # 以 REQ-9（Must）为准；REQ-10/11 单项为 Should
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 未付取消为 wx-api 内存延迟队列（OrderUnpaidTask + TaskStartupRunner 补偿）；收货/评价窗口为 admin-api 每日 cron Job（OrderJob，3 点/4 点）。多实例部署时内存队列与 Job 需分布式适配（USM-ORDER §7 待澄清项）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/task/OrderUnpaidTask.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/task/TaskStartupRunner.java
+    - litemall-admin-api/src/main/java/org/linlinjava/litemall/admin/job/OrderJob.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

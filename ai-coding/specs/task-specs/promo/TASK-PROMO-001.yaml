@@ -1,0 +1,42 @@
+# TASK-PROMO-001.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-PROMO-001
+  title: 优惠券领取、可用性校验与过期治理
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-PROMO-001.md
+    - AC-PROMO-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 券不超发是资损底线（PRD GOAL-1）：领取必须拦截总量与限领（740）；结算页只出现可用券（六项实时校验），杜绝"领了用不了"的信任损伤；过期治理自动化解放运营（GOAL-3）。
+  what: 提供可领券列表/详情（仅 type=0 且状态正常）、POST /wx/coupon/receive（total/limit 校验）、我的券（四状态分组）、CouponVerifyService.checkCoupon（存在未删/归属/有效期/限定范围门槛/券状态）、每小时过期 JOB（券与用户券，延迟 ≤1h）。
+  out: 领取三拦截（740/741）语义正确（AC-1）；相对/绝对有效期判定正确（AC-3）；门槛与限定范围校验正确（AC-4）；过期 JOB 延迟 ≤1 小时（AC-5）；我的券四状态分组（AC-10）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-1, REQ-2, REQ-4, REQ-5, REQ-6]
+  acceptance_ref: [AC-1, AC-3, AC-4, AC-5, AC-10]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 实现在 WxCouponController 与 CouponVerifyService（checkCoupon 为 CART checkout 最优券与 ORDER submit 核销的共享校验器）；常量见 CouponConstant/CouponUserConstant；过期 JOB 为 admin-api CouponJob（每小时）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxCouponController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/service/CouponVerifyService.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/util/CouponConstant.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

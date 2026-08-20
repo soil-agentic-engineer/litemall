@@ -1,0 +1,41 @@
+# TASK-CATALOG-003.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-CATALOG-003
+  title: 商品详情聚合与足迹
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-CATALOG-001.md
+    - AC-CATALOG-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 详情页是转化决策的最后一米（PRD GOAL-2）：SKU 实时价格库存+规格分组+参数+品牌+团购+评论+常见问题一页聚合（IMP-2），看完即买不留疑问；足迹异步落库不拖慢决策（IMP-2）。
+  what: 提供 GET /wx/goods/detail（id）：返回 info（富文本/相册/价格/shareUrl）、specificationList（规格分组）、productList（SKU 价量图）、attribute、brand、groupon（仅上线中）、comment（统计+前 2 条）、issue（前 4 条）、userHasCollect、share 配置；登录态异步记录足迹。
+  out: 聚合结构与规格体系正确（AC-7）；下架商品详情仍可访问；登录足迹异步写入与收藏状态返回（AC-8）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-6, REQ-7]
+  acceptance_ref: [AC-7, AC-8]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 聚合实现在 WxGoodsController.detail；规格分组 getSpecificationVoList 按 specification 字段分组；团购规则过滤 GrouponConstant.RULE_STATUS_ON（0）；足迹经线程池异步（队列容量 9、CallerRunsPolicy）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxGoodsController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/service/LitemallGoodsService.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

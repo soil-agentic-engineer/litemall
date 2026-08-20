@@ -1,0 +1,41 @@
+# TASK-CART-002.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-CART-002
+  title: 结算费用试算与优惠券自动最优
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-CART-001.md
+    - AC-CART-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 结算页金额不透明是电商投诉首要来源（PRD GOAL-2）：运费、优惠券、团购优惠必须在下单前逐项试算展示，且与最终支付金额零差异；自动选最优券降低用户决策成本。
+  what: 提供 GET /wx/cart/checkout（cartId 空/0=全部勾选商品、addressId 空=默认地址、couponId -1=不用券/0=自动选券/其他=指定券、grouponRulesId 团购），返回商品明细、checkedAddress、goodsTotalPrice、freightPrice、couponPrice、grouponPrice、orderTotalPrice（下限 0）、actualPrice、可用券数量。
+  out: 运费规则（满 88 免 8，可配置）试算准确；指定 grouponRulesId 时按（单价−团购优惠）×数量计价；自动选可用券中 discount 最大者，指定券不可用时自动回退（AC-5/AC-6）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-6, REQ-7]
+  acceptance_ref: [AC-5, AC-6]
+  priority:
+    kano: Performance
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 金额公式：orderTotalPrice=max(0, goodsPrice+freightPrice−couponPrice)，actualPrice 再减 integralPrice（当前固定 0）。优惠券可用性经 CouponVerifyService.checkCoupon 校验（依赖 PROMO 特性）。运费阈值读 SystemConfig（litemall_express_freight_value/min）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxCartController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/service/CouponVerifyService.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

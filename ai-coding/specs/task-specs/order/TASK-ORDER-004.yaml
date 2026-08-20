@@ -1,0 +1,41 @@
+# TASK-ORDER-004.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-ORDER-004
+  title: 退款申请与售后自助
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-ORDER-001.md
+    - AC-ORDER-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 售后自助化降低客服成本并提升信任（PRD GOAL-4）：未发货退款申请触发邮件通知运营（IMP-7）；已收货售后三类型（未收货退款/不退货退款/退货退款）全流程用户可跟踪（IMP-5）。
+  what: 提供 POST /wx/order/refund（201→202 + 邮件通知）、售后提交（订单须 401/402，type/amount/reason 必填，amount ≤ actualPrice−freightPrice，一订单一条有效售后，重复 751）、售后取消（仅状态 1，否则 752）、售后列表/详情（状态 1 申请中→2 审核通过→3 退款成功 / 4 审核拒绝 / 5 用户取消；类型 2 退款成功回补库存）。
+  out: 退款/售后全部场景语义符合 AC-12（申请条件、金额上限、重复拦截 751、取消限制 752、进度可查）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-12, REQ-13]
+  acceptance_ref: [AC-12]
+  priority:
+    kano: Performance
+    moscow: Should
+  target_release: v1.1.0
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 常量见 litemall-db/util/AftersaleConstant（类型 0/1/2、状态 0~5）；订单 aftersaleStatus 与售后单状态同步；管理端 recept/reject/refund 三步流转在 admin-api。旧售后记录（已取消/被拒）删除后可重新申请。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxAftersaleController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/util/AftersaleConstant.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

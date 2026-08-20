@@ -1,0 +1,42 @@
+# TASK-AUTH-002.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-AUTH-002
+  title: 账号注册与匿名账号升级
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-AUTH-001.md
+    - AC-AUTH-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 匿名用户升级为正式账号（用户名+密码+手机号）才能获得跨设备账号资产（PRD GOAL-2）；升级必须复用原 userId，否则购物车/订单/收藏丢失造成资损与投诉。
+  what: 提供 POST /wx/auth/register（username/password/mobile/code/wxCode?）与 POST /wx/auth/login（username/password）；注册含唯一性校验（用户名 704、手机号 705、格式 707、验证码 703）；wxCode 非空时执行匿名升级，openid 已绑定正式账号返回 709。
+  out: 注册成功即 BCrypt 存密、发注册优惠券、直接返回 token（AC-4）；匿名升级后 userId 不变且历史数据全保留（AC-5）；重复绑定被 709 拦截（AC-5）；账密登录成功/失败语义正确（AC-3）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-3, REQ-4, REQ-5]
+  acceptance_ref: [AC-3, AC-4, AC-5]
+  priority:
+    kano: Performance
+    moscow: Should
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 匿名判别约定：username==password==openid（微信登录写入）。register 中 wxCode 分支按 openid 查用户并校验该约定，违例即 709。密码 BCrypt 加密；昵称默认取 username，头像默认 CDN 图。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxAuthController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/service/CouponAssignService.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/dto/WxResponseCode.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

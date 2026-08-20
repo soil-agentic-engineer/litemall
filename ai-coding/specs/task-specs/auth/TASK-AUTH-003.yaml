@@ -1,0 +1,42 @@
+# TASK-AUTH-003.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-AUTH-003
+  title: 验证码、密码重置与账户资料安全
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-AUTH-001.md
+    - AC-AUTH-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 密码找回与手机号体系依赖短信验证码（PRD GOAL-3）：验证码须 1 分钟频控防滥用；密码重置让用户免于客服人工找回；资料维护保证账号基础体验。
+  what: 提供 POST /wx/auth/regCaptcha、/wx/auth/captcha、/wx/auth/reset（密码重置）、/wx/auth/resetPhone（换绑手机）、/wx/auth/bindPhone（微信解密绑手机）、/wx/auth/profile（资料维护）、GET /wx/auth/info。验证码 6 位数字、有效期 1 分钟、同手机号 1 分钟内限 1 条（702）；短信未启用 701；验证码错误 703。
+  out: 频控与错误码语义全部符合 AC-6；重置成功不返回 token、手机号未注册返回 706（AC-7）；换绑多人占用拦截 705（AC-8，单人占用现状缺陷已在 PRD §7 声明待拍板）；资料修改空值跳过（AC-9）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-6, REQ-7, REQ-8, REQ-9, REQ-10]
+  acceptance_ref: [AC-6, AC-7, AC-8, AC-9]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 验证码缓存为单机 ConcurrentHashMap（CaptchaCodeManager），分布式部署需 Design 阶段评估迁移 Redis；bindPhone 依赖用户表 sessionKey 解密 encryptedData，sessionKey 过期会解密异常，需前端引导重新登录刷新。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxAuthController.java
+    - litemall-core/src/main/java/org/linlinjava/litemall/core/notify/CaptchaCodeManager.java
+    - litemall-core/src/main/java/org/linlinjava/litemall/core/util/ResponseUtil.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

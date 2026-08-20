@@ -1,0 +1,42 @@
+# TASK-AUTH-001.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-AUTH-001
+  title: 微信登录与登录态管理
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-AUTH-001.md
+    - AC-AUTH-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 微信生态是小程序商城唯一获客入口，登录失败即流失。首次登录必须静默注册（含发注册优惠券）实现"打开即用"（PRD GOAL-1）；重复登录需刷新 sessionKey 支撑后续微信数据解密。
+  what: 提供 POST /wx/auth/login_by_weixin（code+userInfo → token+userInfo）与 JWT 登录态（请求头 X-Litemall-Token，2 小时有效，@LoginUser 参数注入）；登出为客户端清除 token（服务端无状态）。
+  out: 全新 openid 调用即完成静默注册并发券，返回 errno=0 与 token（AC-1）；老用户登录更新 sessionKey/lastLogin（AC-2）；无/过期 token 访问受保护接口返回 501（AC-10）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-1, REQ-2, REQ-11, REQ-12]
+  acceptance_ref: [AC-1, AC-2, AC-10]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 现有实现位于 litemall-wx-api WxAuthController.loginByWeixin 与 UserTokenManager/JwtHelper（HS256，claim=userId）；静默注册分支内调用 CouponAssignService.assignForRegister。微信接口异常目前仅返回 -1，可在 Design 阶段评估细化错误。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxAuthController.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/service/UserTokenManager.java
+    - litemall-core/src/main/java/org/linlinjava/litemall/core/util/JwtHelper.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

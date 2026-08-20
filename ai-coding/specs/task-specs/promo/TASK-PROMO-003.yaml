@@ -1,0 +1,42 @@
+# TASK-PROMO-003.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-PROMO-003
+  title: 团购（开团/参团/成团/过期退款/分享）
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-PROMO-001.md
+    - AC-PROMO-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 团购是拉新型营销（PRD GOAL-2/GOAL-3）：开团支付即得分享图降低拉人门槛；参团四拦截（730~733）+ 人满自动成团保证确定性；规则过期自动失败并对已付款订单进入退款（202），资金去向可跟踪，否则成团失败即客诉。
+  what: 提供团购规则列表/详情（仅 status=0 上线中）、下单携带 grouponRulesId 生成团购参与记录（开团 grouponId=0）、支付成功后成团判定（参与数 ≥ discountMember−1 则全团置成功）、规则过期任务（规则置 1、团置 3、订单 201→202）、开团分享图（小程序码，参团者复用）、我的团购列表。
+  out: 开团与四类拦截语义正确（AC-6）；人满自动成团（AC-7）；过期自动失败+退款+重启补偿（AC-8）；分享图生成与复用（AC-9）；我的团购可查（AC-10）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-7, REQ-8, REQ-9, REQ-10, REQ-11, REQ-12]
+  acceptance_ref: [AC-6, AC-7, AC-8, AC-9, AC-10]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 参与校验在 WxGrouponService（checkGroupon；hasJoin→733、满员→732、规则状态→730/731）；成团判定挂接支付成功回调（与 TASK-ORDER-001 协作）；规则过期为 GrouponRuleExpiredTask（创建规则时调度 + TaskStartupRunner 补偿）；分享图经 QCodeService 生成小程序码存 storage。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxGrouponController.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/task/GrouponRuleExpiredTask.java
+    - litemall-core/src/main/java/org/linlinjava/litemall/core/qcode/QCodeService.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

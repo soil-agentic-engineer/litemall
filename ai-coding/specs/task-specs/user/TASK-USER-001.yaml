@@ -1,0 +1,41 @@
+# TASK-USER-001.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-USER-001
+  title: 收货地址管理（含越权防护与默认唯一）
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-USER-001.md
+    - AC-USER-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 地址簿是下单的必备依赖（PRD GOAL-1）：默认地址唯一保证下单自动带出不歧义；所有读写按 userId 归属校验是安全红线（IMP-5），越权即泄露隐私。
+  what: 提供 /wx/address 下 list（分页）、detail（userId+id 联合查询）、save（新增/更新二合一：id 空为新增并强制归属当前用户，非空为更新且先校验归属；isDefault=true 时先重置该用户全部默认再写入）、delete（归属校验后逻辑删除）。
+  out: 越权访问/更新/删除一律 402（AC-1/2/3）；默认地址全时唯一（AC-2）；校验链（必填+手机号格式）语义正确。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-1, REQ-2, REQ-3]
+  acceptance_ref: [AC-1, AC-2, AC-3]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 实现在 WxAddressController（继承 GetRegionService 行政区划缓存）；validate 校验失败统一 401 不分错误类型（现状）；新增分支强制 id=null 防前端注入。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxAddressController.java
+    - litemall-db/src/main/java/org/linlinjava/litemall/db/service/LitemallAddressService.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

@@ -1,3 +1,13 @@
+# IDE
+.idea/
+.vscode/
+.agents
+.codebuddy
+.workbuddy
+
+
+
+
 ### gradle ###
 .gradle
 /build/

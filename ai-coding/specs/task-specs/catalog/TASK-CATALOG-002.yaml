@@ -1,0 +1,42 @@
+# TASK-CATALOG-002.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-CATALOG-002
+  title: 分类导航、商品列表筛选与搜索
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-CATALOG-001.md
+    - AC-CATALOG-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 找货效率是逛买转化前提（PRD GOAL-1）：分类下钻、五条件组合筛选、关键词搜索+联想+历史构成三条找货主干路（IMP-1/IMP-3）。
+  what: 提供 GET /wx/goods/category（L1/L2 导航：current/parent/brother）、GET /wx/goods/list（categoryId/brandId/keyword/isNew/isHot 组合筛选 + sort 白名单 {add_time,retail_price,name} + filterCategoryList）、GET /wx/search/index（默认/热门/历史词）、/wx/search/helper（联想）、POST /wx/search/clearhistory；登录态带 keyword 的列表请求自动写搜索历史。
+  out: 导航三视图正确（AC-2）；筛选/排序白名单/在售过滤/分页语义正确（AC-3）；搜索页登录态差异与清空（AC-4）；联想（AC-5）；历史留痕（AC-6）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-2, REQ-3, REQ-4, REQ-5]
+  acceptance_ref: [AC-2, AC-3, AC-4, AC-5, AC-6]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 列表 SQL 条件：keywords LIKE OR name LIKE（双 OR）；固定过滤 is_on_sale=1 且 deleted=0；@Sort/@Order 注解白名单校验防注入；搜索历史写入点在 WxGoodsController.list（keyword 非空且 userId 非空）。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxGoodsController.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxSearchController.java
+    - litemall-core/src/main/java/org/linlinjava/litemall/core/validator/Sort.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |

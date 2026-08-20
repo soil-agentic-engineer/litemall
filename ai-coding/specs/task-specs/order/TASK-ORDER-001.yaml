@@ -1,0 +1,42 @@
+# TASK-ORDER-001.yaml 结构化任务规格
+# RACI：Dev (Task Owner) = R 起草；PM/PO = A（Gate 1 审批）
+# 依据：doc/sdie/spec/task-spec.template.yaml
+
+meta:
+  id: TASK-ORDER-001
+  title: 订单提交与微信支付
+  status: draft
+  phase: Spec
+  owner: dev-yang
+  related_docs:
+    - PRD-ORDER-001.md
+    - AC-ORDER-001.md
+  last_updated: 2026-08-20
+  approval:
+    approved_by: <pm-名>
+    approved_at: <YYYY-MM-DD>
+
+spec:
+  # ══ 契约区：人类强制手写（红线①）══
+  why: 下单-支付是交易闭环的心脏（PRD GOAL-1）：提交必须原子（失败整体回滚不留脏数据）；支付回调必须验签+金额一致+幂等（IMP-6），否则资损。
+  what: 提供 POST /wx/order/submit（cartId/addressId/couponId/grouponRulesId → 订单 101）、POST /wx/order/prepay（JSAPI）/ h5pay（MWEB）、POST /wx/order/pay-notify（回调）。提交含库存原子扣减、优惠券核销、团购参与记录生成、清空已购购物车项、注册 30 分钟超时任务；actualPrice=0 直接置 201。
+  out: 原子性（库存不足/地址非法/空购物车时整体回滚，AC-1）；团购价金额正确（AC-2）；0 元单免支付（AC-3）；支付参数正确与状态拦截 725（AC-4）；回调幂等且金额不一致拒绝（AC-5）。
+
+  # ══ 追溯区：PRD §7/§8 冻结快照 ══
+  req_ref: [REQ-1, REQ-2, REQ-3]
+  acceptance_ref: [AC-1, AC-2, AC-3, AC-4, AC-5]
+  priority:
+    kano: Basic
+    moscow: Must
+  target_release: MVP (v1.0.0)
+
+  # ══ Agent 草稿区（须人类审核）══
+  agent_hint: 业务在 WxOrderService.submit（事务内：校验地址归属→cartId=0 取全部勾选否则单条→团购规则校验→逐 SKU 扣库存（剩余<0 或 reduceStock=0 抛异常回滚）→核销券→清车→订单+明细+团购记录落库→添加超时任务）。支付回调校验 returnCode/resultCode/金额/hasPayed 幂等。金额口径与 TASK-CART-002 试算一致。
+  context_sources:
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/service/WxOrderService.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/web/WxOrderController.java
+    - litemall-wx-api/src/main/java/org/linlinjava/litemall/wx/task/OrderUnpaidTask.java
+
+# ── 版本历史 ──
+# | 版本 | 日期 | 变更摘要 | 关联 ADR |
+# | 0.1.0 | 2026-08-20 | 初始 draft | — |
