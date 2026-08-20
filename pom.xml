@@ -210,23 +210,14 @@
         </dependency>
 
         <dependency>
-            <groupId>org.powermock</groupId>
-            <artifactId>powermock-api-mockito</artifactId>
-            <version>1.6.6</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.powermock</groupId>
-            <artifactId>powermock-module-junit4</artifactId>
-            <version>1.6.6</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>1.10.19</version>
+            <version>2.23.4</version>
             <scope>test</scope>
         </dependency>
+        <!-- PowerMock 1.6.6 依赖 cglib 2.x 在 JDK 9+ 模块系统下被拦截，且其空壳类与
+             mockito 2.x ABI 不兼容；项目代码库无任何 PowerMock 注解使用，故从父 pom
+             移除 PowerMock 全家桶，由 mockito-core 2.23.4 (ByteBuddy) 提供测试 mock 能力。 -->
     </dependencies>
 
 

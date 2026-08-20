@@ -1,0 +1,95 @@
+# 购物车特性测试工程（TASK-CART-001 / TASK-CART-002）
+
+> 依据：`ai-coding/specs/task-specs/cart/TASK-CART-001.yaml` / `TASK-CART-002.yaml`
+> 验收标准：`ai-coding/specs/AC-CART-001.md`（AC-1 ~ AC-8）
+> 状态：✅ 全部 60 个测试用例通过（JDK 21 + Mockito 2.23.4）
+
+## 1. 工程结构
+
+```
+litemall-wx-api/src/test/
+├── java/org/linlinjava/litemall/wx/
+│   ├── CartFixture.java                       ← 测试夹具工厂（与 SQL 数据同 ID 段）
+│   └── web/
+│       ├── WxCartControllerTest.java           ← TASK-CART-001 测试（42 用例）
+│       └── WxCartCheckoutTest.java            ← TASK-CART-002 测试（18 用例）
+└── resources/
+    └── mockito-extensions/
+        └── org.mockito.plugins.MockMaker      ← 强制 ByteBuddy（防 PowerMock SPI 覆盖）
+
+ai-coding/tests/cart/
+└── test-data-cart.sql                          ← 数据库测试数据集
+```
+
+## 2. 测试范围与 AC 覆盖矩阵
+
+### TASK-CART-001 购物车核心操作（42 用例）
+
+| AC | 用例数 | 关键场景 |
+|---|---|---|
+| AC-1 加入购物车 | 15 | 未登录 501、参数 401、下架 710、库存不足 711、快照写入、SKU 图优先、累加语义、缺陷 D-01/D-04 |
+| AC-2 立即购买 | 5 | 未登录、下架、新 SKU 成功、覆盖语义、超库存 |
+| AC-3 修改数量 | 9 | 未登录、不存在 402、goodsId/productId 不一致 402、下架 710、超库存 710（缺陷 D-03）、SKU 删除、成功、更新失败 505 |
+| AC-4 勾选与删除 | 7 | 未登录、参数缺失、批量勾选返回最新数据、空数组、批量删除 |
+| AC-7 失效清理 | 4 | 未登录、下架清理、已删除清理、汇总数据正确 |
+| AC-8 角标件数 | 2 | 未登录返回 0、已登录返回总件数 |
+
+### TASK-CART-002 结算费用试算与优惠券（18 用例）
+
+| AC | 用例数 | 关键场景 |
+|---|---|---|
+| AC-5 费用试算 | 12 | 满 88 免运费、恰好 88 边界、不满 88 收 8 元、金额下限 0、团购价计价、缺陷 D-02、cartId 指定/无效、地址指定/默认/无地址 |
+| AC-6 优惠券最优 | 6 | 自动选最优券、couponId=-1 不用券、指定券不可用回退、指定券可用、可用券数量、券+运费组合 |
+
+## 3. 测试数据 ID 段约定
+
+| 实体 | ID 段 | 用途 |
+|---|---|---|
+| 用户 | 900001 | 测试用户（避开生产 user 1~2） |
+| 商品 | 910001~910003 | 在售/下架/低价 |
+| SKU | 920001~920004 | 100元×5/50元×5带图/下架商品/5元×10 |
+| 购物车 | 930001~930002 | 在售项×3勾选/下架项×1 |
+| 优惠券 | 940001~940002 | 满100减10/满100减30 |
+| 券用户 | 941001~941002 | 持券记录 |
+| 团购规则 | 950001 | 商品910001每件减20 |
+| 地址 | 960001~960002 | 默认/非默认 |
+
+**夹具与 SQL 数据双向追溯**：`CartFixture.java` 中的常量与 `test-data-cart.sql` 中的 INSERT 语句 ID 完全一致，单元测试与数据库集成测试可共用同一份业务语义。
+
+## 4. 已发现并固化的代码缺陷
+
+测试中标注了 4 个已知缺陷（与 PRD §7 假设、AC 反面示例对齐），均以 `@Test(expected=...)` 或显式断言固化现状行为，便于后续修复时回归：
+
+| 缺陷 ID | 描述 | 测试用例 | 现状行为 | 期望行为 |
+|---|---|---|---|---|
+| D-01 | 加购时购物车已有项但 SKU 已删除 | `add_existSku_skuDeleted_npe_defectD01` | NPE（500） | 返回 711 库存不足 |
+| D-02 | 团购规则商品不匹配时金额未优惠但 grouponPrice 仍透出 | `checkout_grouponGoodsMismatch_noDiscountButGrouponPriceExposed` | grouponPrice=20 误导前端 | grouponPrice=0 |
+| D-03 | 修改数量库存不足复用 710 错误码（与加购 711 不一致） | `update_exceedStock_returns710_currentBehavior` | 返回 710 | 统一为 711 |
+| D-04 | 请求体 number 缺失时先于参数校验发生 NPE | `add_numberMissing_npe_defectD04` | NPE | 返回 401 |
+
+## 5. 测试基础设施变更
+
+为支持 JDK 21 运行，对项目 pom 做了以下调整（仅影响测试范围，不影响生产代码）：
+
+1. **父 pom**：移除 PowerMock 1.6.6（依赖 cglib 2.x，与 JDK 9+ 模块系统不兼容），mockito-core 升级到 2.23.4（使用 ByteBuddy，与 JDK 21 兼容）。
+2. **wx-api pom**：补 maven-surefire-plugin 配置 `--add-opens` 开放 java.lang 反射权限。
+3. **测试资源**：`mockito-extensions/org.mockito.plugins.MockMaker` 指定 `ByteBuddyMockMaker`，防止 classpath 残留的 PowerMock SPI 覆盖。
+
+## 6. 运行方式
+
+```bash
+# 单元测试（默认跳过测试，需显式开启）
+mvn -pl litemall-wx-api test -Dmaven.test.skip=false -Dtest=WxCartControllerTest,WxCartCheckoutTest
+
+# 数据库集成测试（需先加载 test-data-cart.sql）
+mysql -u<user> -p<pwd> litemall < ai-coding/tests/cart/test-data-cart.sql
+```
+
+## 7. 测试结果（2026-08-20）
+
+```
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0 - in WxCartCheckoutTest
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0 - in WxCartControllerTest
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```

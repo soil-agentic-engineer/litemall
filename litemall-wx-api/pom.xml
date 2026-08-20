@@ -50,8 +50,8 @@
         </dependency>
 
         <dependency>
-		     <groupId>io.springfox</groupId>
-			 <artifactId>springfox-swagger2</artifactId>
+		    <groupId>io.springfox</groupId>
+			<artifactId>springfox-swagger2</artifactId>
 		</dependency>
 		
 		<dependency>
@@ -61,8 +61,8 @@
 		
 		<!--引入ui包-->
 		<dependency>
-	 		 <groupId>com.github.xiaoymin</groupId>
-	 		 <artifactId>swagger-bootstrap-ui</artifactId>
+ 		 <groupId>com.github.xiaoymin</groupId>
+ 		 <artifactId>swagger-bootstrap-ui</artifactId>
 		</dependency>
 		<dependency>
             <groupId>com.google.guava</groupId>
@@ -73,6 +73,11 @@
 		    <groupId>com.auth0</groupId>
 		    <artifactId>java-jwt</artifactId>
 		</dependency>
+
+        <!-- 测试：mockito-core 由父 pom 提供（2.23.4，使用 ByteBuddy 与 JDK 21 兼容）。
+             src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker 指定使用
+             ByteBuddyMockMaker（防止 classpath 上 PowerMock 1.6.6 的 SPI 覆盖）。 -->
+
 
     </dependencies>
 
@@ -90,6 +95,14 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <!-- 测试执行：JDK 9+ 需向 mockito 2.x 的 ByteBuddy 开放反射权限 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                </configuration>
             </plugin>
         </plugins>
     </build>
