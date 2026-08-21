@@ -17,6 +17,13 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>1.8</java.version>
         <maven.test.skip>true</maven.test.skip>
+        <!-- 测试工具链版本：Spring Boot 2.1.5 管理的 JaCoCo/PITest 过旧，不支持 JDK 21，
+             此处显式指定与 JDK 21 兼容的版本（见 TEST-STRATEGY-ALL §3 / §7，草案值待 Dev+TL 确认） -->
+        <jacoco.version>0.8.12</jacoco.version>
+        <pitest.version>1.25.9</pitest.version>
+        <!-- 门禁阈值草案（对应 TEST-STRATEGY-ALL §3，待 Tech Lead + QA 共定） -->
+        <jacoco.coverage.min>0.80</jacoco.coverage.min>
+        <pitest.mutation.min>0.60</pitest.mutation.min>
     </properties>
 
     <modules>
@@ -230,6 +237,85 @@
                 <configuration>
                     <source>1.8</source>
                     <target>1.8</target>
+                </configuration>
+            </plugin>
+
+            <!-- ===== 覆盖率：JaCoCo（JDK 21 兼容版，显式覆盖 Spring Boot 2.1.5 旧版） =====
+                 对应 TEST-STRATEGY-ALL §3 / §7：后端覆盖率 ≥ 80%（含集成）。
+                 默认在 test 阶段后生成 target/site/jacoco/index.html 报告。
+                 门禁 check 默认关闭——阈值(jacoco.coverage.min)待 Tech Lead + QA 共定后开启。 -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>jacoco-prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>jacoco-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                    <!-- 门禁检查：默认不绑定。确认阈值后取消注释以启用（对应 Gate 3 覆盖率门禁）。
+                    <execution>
+                        <id>jacoco-check</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <rule>
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <limit>
+                                            <counter>LINE</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>${jacoco.coverage.min}</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                    -->
+                </executions>
+            </plugin>
+
+            <!-- ===== 变异测试：PITest（已接入 CART，显式触发） =====
+                 对应 TEST-STRATEGY-ALL §3 / §7：后端变异分 ≥ 60%（④·验证 核心证据）。
+                 PITest 1.25.9 支持 JDK 21，与 Mockito 2.23.4(ByteBuddy) 字节码插桩共存。
+                 默认不绑定 execution（不会随 test 自动跑），由
+                 `mvn -pl litemall-wx-api org.pitest:pitest-maven:mutationCoverage` 显式触发，
+                 只变异 CART 相关类（org.linlinjava.litemall.wx 下购物车类 + 对应 *Test）。
+                 注：测试类实际位于 org.linlinjava.litemall.wx（非 .wx.web），见 §1 工程结构。 -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.version}</version>
+                <configuration>
+                    <targetClasses>
+                        <param>org.linlinjava.litemall.wx.web.WxCartController</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>org.linlinjava.litemall.wx.WxCartControllerTest</param>
+                        <param>org.linlinjava.litemall.wx.WxCartCheckoutTest</param>
+                    </targetTests>
+                    <mutationThreshold>60</mutationThreshold>
+                    <coverageThreshold>80</coverageThreshold>
+                    <!-- 覆盖 surefire 继承的 argLine：PITest 不解析 @{argLine}（surefire 专属 JaCoCo 占位），
+                         会把它当成文件路径导致 NoSuchFileException；此处只保留 JDK 21 必需的 add-opens 参数。
+                         注：PITest 自带覆盖率统计，不依赖 JaCoCo agent。 -->
+                    <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                    <outputFormats>
+                        <param>HTML</param>
+                    </outputFormats>
                 </configuration>
             </plugin>
         </plugins>

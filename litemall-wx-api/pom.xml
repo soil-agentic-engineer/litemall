@@ -96,14 +96,39 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- 测试执行：JDK 9+ 需向 mockito 2.x 的 ByteBuddy 开放反射权限 -->
+            <!-- 测试执行：JDK 9+ 需向 mockito 2.x 的 ByteBuddy 开放反射权限。
+                 注意：argLine 必须以 @\{argLine\} 开头，以便并入 JaCoCo 注入的 agent
+                 （否则 surefire 写死 argLine 会覆盖 jacoco 的 -javaagent，导致 jacoco.exec 不生成）。 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                    <argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <!-- PITest 变异测试专用 profile：
+         PITest 会读取 surefire 的 argLine 并原样作为 minion JVM 参数，但无法解析
+         surefire 专属占位符 @{argLine}（JaCoCo agent），会把它当成文件路径导致
+         NoSuchFileException。因此本 profile 激活时，将 surefire argLine 改为纯 add-opens
+         （PITest 自带覆盖率统计，不需要 JaCoCo agent）。
+         用法：mvn -pl litemall-wx-api -Ppitest org.pitest:pitest-maven:mutationCoverage -->
+    <profiles>
+        <profile>
+            <id>pitest</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>

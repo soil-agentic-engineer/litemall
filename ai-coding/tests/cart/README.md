@@ -74,22 +74,98 @@ ai-coding/tests/cart/
 1. **父 pom**：移除 PowerMock 1.6.6（依赖 cglib 2.x，与 JDK 9+ 模块系统不兼容），mockito-core 升级到 2.23.4（使用 ByteBuddy，与 JDK 21 兼容）。
 2. **wx-api pom**：补 maven-surefire-plugin 配置 `--add-opens` 开放 java.lang 反射权限。
 3. **测试资源**：`mockito-extensions/org.mockito.plugins.MockMaker` 指定 `ByteBuddyMockMaker`，防止 classpath 残留的 PowerMock SPI 覆盖。
+4. **覆盖率工具链（JaCoCo，2026-08-21 接入）**：
+   - 父 pom `<properties>` 显式指定 `jacoco.version=0.8.12`（Spring Boot 2.1.5 管理的旧版不支持 JDK 21）。
+   - 父 pom 接入 `jacoco-maven-plugin`：`prepare-agent`（绑 initialize）+ `report`（绑 test）已**默认启用**；`check` 门禁默认**关闭**，待 Tech Lead + QA 共定阈值后开启（对应 TEST-STRATEGY-ALL §3 / §7）。
+   - wx-api pom 的 surefire `<argLine>` 改为以 `@{argLine}` 开头并入 JaCoCo agent —— 否则写死的 argLine 会覆盖 jacoco 注入的 `-javaagent`，导致 `jacoco.exec` 不生成（已踩坑修复）。
+5. **变异测试（PITest 1.25.9，已接入 CART）**：
+   - 父 pom 接入 `pitest-maven` 插件（pitest.version=1.25.9），不绑定 execution，由
+     `mvn -pl litemall-wx-api -Ppitest org.pitest:pitest-maven:mutationCoverage` 显式触发，
+     只变异 `org.linlinjava.litemall.wx.web.WxCartController` + 对应 `*Test`。
+   - **关键踩坑**：
+     - PITest 会读取并原样使用 surefire 的 `argLine`，但无法解析 surefire 专属占位符 `@{argLine}`（JaCoCo agent），
+       会把它当成文件路径导致 `NoSuchFileException: {argLine}`。故在 wx-api pom 新增 `pitest` profile，
+       激活时把 surefire argLine 改为纯 `--add-opens`（PITest 自带覆盖率统计，不需要 JaCoCo agent）。
+     - 用 **标准 Maven 3.9.9**（非 mvnd 包装）执行，规避 mvnd 注入的 `--enable-native-access=ALL-UNNAMED`
+       导致 PITest minion `MINION_DIED` 的根因。
+   - **CART 变异测试结果（2026-08-21）**：变异分 **81%**（151 变异 / 杀 123），行覆盖率 96%，测试强度 88%，
+     超过草案阈值（变异分≥60%）。HTML 报告：`litemall-wx-api/target/pit-reports/`。
 
 ## 6. 运行方式
 
 ```bash
-# 单元测试（默认跳过测试，需显式开启）
+# ① 后端单元测试（默认跳过测试，需显式开启）
 mvn -pl litemall-wx-api test -Dmaven.test.skip=false -Dtest=WxCartControllerTest,WxCartCheckoutTest
 
-# 数据库集成测试（需先加载 test-data-cart.sql）
+# ② 后端变异测试（PITest 1.25.9，需标准 Maven，见 §5 踩坑）
+#    注意：必须用标准 Apache Maven（非 mvnd 包装），并激活 -Ppitest profile
+"D:/Programs/apache-maven-3.9.9/bin/mvn.cmd" -pl litemall-wx-api -Ppitest org.pitest:pitest-maven:mutationCoverage
+
+# ③ 数据库集成测试（需先加载 test-data-cart.sql）
 mysql -u<user> -p<pwd> litemall < ai-coding/tests/cart/test-data-cart.sql
+
+# ④ 前端组件单测（6 例，依赖 jest + @vue/vue2-jest，见 §9）
+cd litemall-vue && npm run test:unit
+
+# ⑤ 端到端测试（Playwright，需先起 wx-api + litemall-vue，见 §10）
+cd ai-coding/tests/cart/e2e && npx playwright test
 ```
 
-## 7. 测试结果（2026-08-20）
+## 7. 测试结果（2026-08-21）
 
 ```
+后端单元测试：
 [INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0 - in WxCartCheckoutTest
 [INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0 - in WxCartControllerTest
 [INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
+
+后端变异测试（PITest 1.25.9）：
+>> Mutation Score: 81% (151 mutations, 123 killed)
+>> Line Coverage: 96% (235/246)   Test Strength: 88%
+>> 超过草案阈值（变异分 ≥ 60%）
+
+前端组件单测（jest）：
+PASS test/tabbar-cart.spec.js
+Tests: 6 passed, 6 total
 ```
+
+## 8. 覆盖率报告（JaCoCo）
+
+- 执行 `test` 命令后，JaCoCo 自动生成：
+  - 执行数据：`litemall-wx-api/target/jacoco.exec`
+  - HTML 报告：`litemall-wx-api/target/site/jacoco/index.html`（可直接浏览器打开）
+- 当前 CART 单测（60 例）覆盖的是 `org.linlinjava.litemall.wx.web.*` 的购物车相关类。
+- 门禁 `jacoco-check`（≥ 80%）默认关闭，待 Gate 2 共定后于 `verify` 相位启用。
+
+## 9. 前端组件单测（litemall-vue）
+
+> 对应 TEST-STRATEGY-CART §3 前端单测：购物车勾选 / 金额计算 / 全选 / 删除。
+
+**工程接入（2026-08-21）**（litemall-vue 原为完全无测试框架，从零搭建）：
+
+- 依赖（`devDependencies`）：`jest@29`、`@vue/test-utils@1`、`@vue/vue2-jest@29`、`babel-jest@29`、`jest-environment-jsdom@29`、`sass@1`、`@babel/core@7`、`babel-core@npm:@babel/core`（桥包，覆盖顶层残留的 babel-core@6.26.3，否则 preset-env 报 `loaded with 6.26.3`）。
+- `jest.config.js`：环境 jsdom；`.vue` → `@vue/vue2-jest`，`.js` → `babel-jest`；`@` 别名指向 `src`；`vant` 模块映射到 `test/mocks/vant.js`（避免加载 vant 样式，并提供 `install` 模拟 `Vue.use(Vant)` 全局注册）。
+- `babel.config.js`：新增 `NODE_ENV==='test'` 分支，仅用 `@babel/preset-env`，跳过 vant 的 `babel-plugin-import`（会引入 css）。
+- `package.json` 新增脚本：`"test:unit": "jest"`。
+- 测试文件：`test/tabbar-cart.spec.js`（6 例，覆盖 `init`/`getAllList`/`getCheckedList`/`setCheckAll`/`toggle`/`cartSubmit`）。
+
+**关键踩坑**：
+
+- `vue-jest@3` 不支持 Vue 2.7（模板编译 `reading 'name'`），须用 `@vue/vue2-jest@29`（jest@29 对应分支；`vue-jest@4` 要求 `babel-jest < 27`，peer 冲突装不上）。
+- 组件用 `[Card.name]: Card` 形式局部注册，且模板依赖全局 `van-*` 标签（原 `main.js` 的 `Vue.use(Vant)`）。mock 须同时提供 `name` 属性与 `install` 方法。
+- `checkouttype` 是 webpack `DefinePlugin` 注入的全局构建变量，测试环境需 `global.checkouttype = '1'`。
+
+## 10. 端到端测试（Playwright，e2e）
+
+> 对应 TEST-STRATEGY-CART §3 ④·验证 / 跨端用户旅程（AC-1 加购 → AC-4 勾选 → 结算跳转）。
+
+- 工程位置：`ai-coding/tests/cart/e2e/`（独立 Playwright 工程，不污染主仓库依赖）。
+- 用例：`specs/cart-checkout.spec.js` —— 已登录用户进入购物车页看到已加购商品；全选后结算按钮可点击并跳转 `/order/checkout`。
+- 运行前置：
+  1. `litemall-wx-api` 启动（:8080），库内含测试数据（用户 900001，见 `test-data-cart.sql`）。
+  2. `litemall-vue` 启动（:8085，devServer proxy `/wx` → :8080）。
+  3. 登录态通过环境变量注入并在 `beforeEach` 预置到 `localStorage` 的 `token`/`userId`。
+- 运行命令：`cd ai-coding/tests/cart/e2e && npm install && npx playwright install chromium && npx playwright test`
+- 配置：`playwright.config.js`（`baseURL` 默认 `http://localhost:8085`，可用 `E2E_BASE_URL` 覆盖）。
+- 注：本 e2e 为可执行的真实链路骨架；完整覆盖 AC-1~AC-8 全部用户旅程需补"加购→列表→勾选删除"等更多 spec，并接入 CI 起服。
+
