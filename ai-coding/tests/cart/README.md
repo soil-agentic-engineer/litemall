@@ -157,15 +157,29 @@ Tests: 6 passed, 6 total
 
 ## 10. 端到端测试（Playwright，e2e）
 
-> 对应 TEST-STRATEGY-CART §3 ④·验证 / 跨端用户旅程（AC-1 加购 → AC-4 勾选 → 结算跳转）。
+> 对应 TEST-STRATEGY-CART §3 ④·验证 / 跨端用户旅程。
+> **设计原则**：e2e 只验证"前端操作驱动的链路 + 关键可见结果"（如跳转、列表可见、角标），
+> AC-1~8 的金额/errno/快照等精确断言由后端单测（WxCartControllerTest / WxCartCheckoutTest）负责，不重复塞进浏览器。
 
 - 工程位置：`ai-coding/tests/cart/e2e/`（独立 Playwright 工程，不污染主仓库依赖）。
-- 用例：`specs/cart-checkout.spec.js` —— 已登录用户进入购物车页看到已加购商品；全选后结算按钮可点击并跳转 `/order/checkout`。
+- 用例（4 spec / 6 用例，覆盖 AC-1/4/7/8 旅程）：
+  - `specs/cart-add.spec.js`（AC-1）：商品详情页点"加入购物车" → 成功 toast → 进购物车页可见。
+  - `specs/cart-checkout.spec.js`（AC-4）：进入购物车页看到已购商品；全选后结算按钮可点并跳 `/order/checkout`。
+  - `specs/cart-cleanup.spec.js`（AC-7）：购物车页展示在售项、隐藏下架项（AC-7 清理在链路结果上可见）。
+  - `specs/cart-badge.spec.js`（AC-8）：未登录访问 `/order` 被拦截跳登录页；未登录 tabbar 购物车角标不显示件数。
 - 运行前置：
-  1. `litemall-wx-api` 启动（:8080），库内含测试数据（用户 900001，见 `test-data-cart.sql`）。
+  1. `litemall-wx-api` 启动（:8080），库内含测试数据（用户 900001，购物车 930001/930002，见 `test-data-cart.sql`）。
   2. `litemall-vue` 启动（:8085，devServer proxy `/wx` → :8080）。
-  3. 登录态通过环境变量注入并在 `beforeEach` 预置到 `localStorage` 的 `token`/`userId`。
+  3. 登录态通过 `E2E_TOKEN` / `E2E_USER_ID`（默认 900001）注入，`beforeEach` 预置到 `localStorage`；测试商品 `E2E_GOODS_ID`（默认 910001）。
 - 运行命令：`cd ai-coding/tests/cart/e2e && npm install && npx playwright install chromium && npx playwright test`
-- 配置：`playwright.config.js`（`baseURL` 默认 `http://localhost:8085`，可用 `E2E_BASE_URL` 覆盖）。
-- 注：本 e2e 为可执行的真实链路骨架；完整覆盖 AC-1~AC-8 全部用户旅程需补"加购→列表→勾选删除"等更多 spec，并接入 CI 起服。
+- 配置：`playwright.config.js`（`baseURL` 默认 `http://localhost:8085`，可用 `E2E_BASE_URL` 覆盖；默认 chromium 单项目）。
+- 现状：spec 已通过 `playwright test --list` 语法校验（6 用例均被识别）；**尚未在真实起服环境中跑过**（需上述前置），属可执行骨架，待接入 CI 起服执行。
+
+## 11. AC-5/AC-6 后端测试现状（TASK-CART-002）
+
+- **Mockito 单测已充分覆盖**：`WxCartCheckoutTest.java`（18 例，TC-043~TC-060），用 `@Mock` 手动初始化（规避 PowerMock Runner 在 JDK 9+ 不兼容），
+  覆盖 AC-5（满 88 免运/恰好 88 边界/不满收 8 元/金额下限 0/团购计价/缺陷 D-02/cartId 与地址各种态）与 AC-6（自动选最优券/couponId=-1 不用券/指定券可用回退/可用券数量/券+运费组合）。
+- **缺口：真 DB 集成测试（Testcontainers）仍缺**。按 TEST-STRATEGY-ALL §7，后端覆盖率统计要求含集成测试（Testcontainers 真 DB），Mockito 单测不计。
+  当前 AC-5/6 仅有 mock 层，需后续补 Testcontainers 集成测试才算"集成覆盖完成"（待 Gate 共定 / 授权后实施）。
+
 
