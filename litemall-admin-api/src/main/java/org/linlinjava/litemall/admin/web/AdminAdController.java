@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotNull;
 import java.util.List;
 
+/**
+ * 广告管理
+ */
 @RestController
 @RequestMapping("/admin/ad")
 @Validated
@@ -26,6 +29,17 @@ public class AdminAdController {
     @Autowired
     private LitemallAdService adService;
 
+    /**
+     * 查询广告列表
+     *
+     * @param name    广告标题，支持模糊匹配
+     * @param content 广告内容，支持模糊匹配
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 广告列表及分页信息
+     */
     @RequiresPermissions("admin:ad:list")
     @RequiresPermissionsDesc(menu = {"推广管理", "广告管理"}, button = "查询")
     @GetMapping("/list")
@@ -50,6 +64,12 @@ public class AdminAdController {
         return null;
     }
 
+    /**
+     * 新增广告
+     *
+     * @param ad 广告信息，必填字段：name、content
+     * @return 新增后的广告信息
+     */
     @RequiresPermissions("admin:ad:create")
     @RequiresPermissionsDesc(menu = {"推广管理", "广告管理"}, button = "添加")
     @PostMapping("/create")
@@ -62,6 +82,12 @@ public class AdminAdController {
         return ResponseUtil.ok(ad);
     }
 
+    /**
+     * 查询广告详情
+     *
+     * @param id 广告ID
+     * @return 广告信息
+     */
     @RequiresPermissions("admin:ad:read")
     @RequiresPermissionsDesc(menu = {"推广管理", "广告管理"}, button = "详情")
     @GetMapping("/read")
@@ -70,6 +96,12 @@ public class AdminAdController {
         return ResponseUtil.ok(ad);
     }
 
+    /**
+     * 编辑广告
+     *
+     * @param ad 广告信息，必填字段：id、name、content
+     * @return 编辑后的广告信息
+     */
     @RequiresPermissions("admin:ad:update")
     @RequiresPermissionsDesc(menu = {"推广管理", "广告管理"}, button = "编辑")
     @PostMapping("/update")
@@ -85,6 +117,12 @@ public class AdminAdController {
         return ResponseUtil.ok(ad);
     }
 
+    /**
+     * 删除广告
+     *
+     * @param ad 广告信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:ad:delete")
     @RequiresPermissionsDesc(menu = {"推广管理", "广告管理"}, button = "删除")
     @PostMapping("/delete")

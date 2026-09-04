@@ -1,6 +1,5 @@
 package org.linlinjava.litemall.admin.web;
 
-import io.swagger.models.auth.In;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.shiro.SecurityUtils;
@@ -31,6 +30,9 @@ import java.util.Map;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.ADMIN_INVALID_ACCOUNT;
 
+/**
+ * 管理员个人中心
+ */
 @RestController
 @RequestMapping("/admin/profile")
 @Validated
@@ -44,6 +46,12 @@ public class AdminProfileController {
     @Autowired
     private LitemallNoticeAdminService noticeAdminService;
 
+    /**
+     * 修改当前登录管理员的密码
+     *
+     * @param body 请求内容，JSON 格式：{"oldPassword": "xxx", "newPassword": "xxx"}
+     * @return 修改结果
+     */
     @RequiresAuthentication
     @PostMapping("/password")
     public Object create(@RequestBody String body) {
@@ -77,6 +85,11 @@ public class AdminProfileController {
         return admin.getId();
     }
 
+    /**
+     * 查询当前管理员的未读通知数量
+     *
+     * @return 未读通知数量
+     */
     @RequiresAuthentication
     @GetMapping("/nnotice")
     public Object nNotice() {
@@ -84,6 +97,17 @@ public class AdminProfileController {
         return ResponseUtil.ok(count);
     }
 
+    /**
+     * 查询当前管理员收到的通知列表
+     *
+     * @param title 通知标题，支持模糊匹配
+     * @param type  通知类型
+     * @param page  页码，默认 1
+     * @param limit 每页条数，默认 10
+     * @param sort  排序字段，默认 add_time
+     * @param order 排序方式，asc 或 desc，默认 desc
+     * @return 通知列表及分页信息
+     */
     @RequiresAuthentication
     @GetMapping("/lsnotice")
     public Object lsNotice(String title, String type,
@@ -95,6 +119,12 @@ public class AdminProfileController {
         return ResponseUtil.okList(noticeList);
     }
 
+    /**
+     * 查看单条通知详情，查看后会记录阅读时间
+     *
+     * @param body 请求内容，JSON 格式：{"noticeId": 1}
+     * @return 通知的 title、content、time 以及发布者 admin、avatar
+     */
     @RequiresAuthentication
     @PostMapping("/catnotice")
     public Object catNotice(@RequestBody String body) {
@@ -129,6 +159,12 @@ public class AdminProfileController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 批量标记通知为已读
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 操作结果
+     */
     @RequiresAuthentication
     @PostMapping("/bcatnotice")
     public Object bcatNotice(@RequestBody String body) {
@@ -137,6 +173,12 @@ public class AdminProfileController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 删除当前管理员的一条通知记录
+     *
+     * @param body 请求内容，JSON 格式：{"id": 1}
+     * @return 删除结果
+     */
     @RequiresAuthentication
     @PostMapping("/rmnotice")
     public Object rmNotice(@RequestBody String body) {
@@ -148,6 +190,12 @@ public class AdminProfileController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 批量删除当前管理员的通知记录
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 删除结果
+     */
     @RequiresAuthentication
     @PostMapping("/brmnotice")
     public Object brmNotice(@RequestBody String body) {

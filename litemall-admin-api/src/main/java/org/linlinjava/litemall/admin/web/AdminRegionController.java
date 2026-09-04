@@ -18,6 +18,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * 行政区域管理
+ */
 @RestController
 @RequestMapping("/admin/region")
 @Validated
@@ -27,12 +30,23 @@ public class AdminRegionController {
     @Autowired
     private LitemallRegionService regionService;
 
+    /**
+     * 查询指定行政区域的下级区域列表
+     *
+     * @param id 上级行政区域ID，查询省份时传 1
+     * @return 下级行政区域列表
+     */
     @GetMapping("/clist")
     public Object clist(@NotNull Integer id) {
         List<LitemallRegion> regionList = regionService.queryByPid(id);
         return ResponseUtil.okList(regionList);
     }
 
+    /**
+     * 查询全部行政区域，按省、市、区三级树形结构返回
+     *
+     * @return 行政区域树，省份下包含城市，城市下包含区县
+     */
     @GetMapping("/list")
     public Object list() {
         List<RegionVo> regionVoList = new ArrayList<>();

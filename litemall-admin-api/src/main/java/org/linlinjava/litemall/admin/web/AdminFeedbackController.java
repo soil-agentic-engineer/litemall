@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 /**
+ * 意见反馈管理
+ *
  * @author Yogeek
  * @date 2018/8/26 1:11
  */
@@ -31,6 +33,17 @@ public class AdminFeedbackController {
     @Autowired
     private LitemallFeedbackService feedbackService;
 
+    /**
+     * 查询意见反馈列表
+     *
+     * @param userId   用户ID
+     * @param username 用户名称，支持模糊匹配
+     * @param page     页码，默认 1
+     * @param limit    每页条数，默认 10
+     * @param sort     排序字段，默认 add_time
+     * @param order    排序方式，asc 或 desc，默认 desc
+     * @return 意见反馈列表及分页信息
+     */
     @RequiresPermissions("admin:feedback:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "意见反馈"}, button = "查询")
     @GetMapping("/list")

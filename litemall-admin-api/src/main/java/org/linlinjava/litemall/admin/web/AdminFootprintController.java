@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * 用户足迹管理
+ */
 @RestController
 @RequestMapping("/admin/footprint")
 @Validated
@@ -27,6 +30,17 @@ public class AdminFootprintController {
     @Autowired
     private LitemallFootprintService footprintService;
 
+    /**
+     * 查询用户足迹列表
+     *
+     * @param userId  用户ID
+     * @param goodsId 商品ID
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 用户足迹列表及分页信息
+     */
     @RequiresPermissions("admin:footprint:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "用户足迹"}, button = "查询")
     @GetMapping("/list")

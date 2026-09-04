@@ -19,6 +19,9 @@ import javax.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * 订单管理
+ */
 @RestController
 @RequestMapping("/admin/order")
 @Validated
@@ -31,15 +34,19 @@ public class AdminOrderController {
     private ExpressService expressService;
 
     /**
-     * 查询订单
+     * 查询订单列表
      *
-     * @param orderSn
-     * @param orderStatusArray
-     * @param page
-     * @param limit
-     * @param sort
-     * @param order
-     * @return
+     * @param nickname         用户昵称，支持模糊匹配
+     * @param consignee        收货人名称，支持模糊匹配
+     * @param orderSn          订单编号
+     * @param start            下单开始时间，格式 yyyy-MM-dd HH:mm:ss
+     * @param end              下单结束时间，格式 yyyy-MM-dd HH:mm:ss
+     * @param orderStatusArray 订单状态数组，101 未付款、102 用户取消、103 系统取消、104 管理员取消、201 已付款、202 申请退款、203 已退款、301 已发货、401 用户收货、402 系统收货
+     * @param page             页码，默认 1
+     * @param limit            每页条数，默认 10
+     * @param sort             排序字段，默认 add_time
+     * @param order            排序方式，asc 或 desc，默认 desc
+     * @return 订单列表及分页信息
      */
     @RequiresPermissions("admin:order:list")
     @RequiresPermissionsDesc(menu = {"商场管理", "订单管理"}, button = "查询")
@@ -56,9 +63,9 @@ public class AdminOrderController {
     }
 
     /**
-     * 查询物流公司
+     * 查询可选的物流公司
      *
-     * @return
+     * @return 物流公司列表，用于订单发货时选择快递渠道
      */
     @GetMapping("/channel")
     public Object channel() {
@@ -66,10 +73,10 @@ public class AdminOrderController {
     }
 
     /**
-     * 订单详情
+     * 查询订单详情
      *
-     * @param id
-     * @return
+     * @param id 订单ID
+     * @return 订单信息 order、订单商品 orderGoods、用户信息 user
      */
     @RequiresPermissions("admin:order:read")
     @RequiresPermissionsDesc(menu = {"商场管理", "订单管理"}, button = "详情")
@@ -104,6 +111,12 @@ public class AdminOrderController {
         return adminOrderService.ship(body);
     }
 
+    /**
+     * 订单收款，将订单状态改为已付款
+     *
+     * @param body 请求内容，JSON 格式：{"orderId": 1}
+     * @return 订单操作结果
+     */
     @RequiresPermissions("admin:order:pay")
     @RequiresPermissionsDesc(menu = {"商场管理", "订单管理"}, button = "订单收款")
     @PostMapping("/pay")

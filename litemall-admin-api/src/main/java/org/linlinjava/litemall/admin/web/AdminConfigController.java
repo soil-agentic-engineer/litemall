@@ -14,6 +14,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+/**
+ * 系统配置管理
+ */
 @RestController
 @RequestMapping("/admin/config")
 @Validated
@@ -23,6 +26,11 @@ public class AdminConfigController {
     @Autowired
     private LitemallSystemConfigService systemConfigService;
 
+    /**
+     * 查询商场配置
+     *
+     * @return 商场配置项键值对
+     */
     @RequiresPermissions("admin:config:mall:list")
     @RequiresPermissionsDesc(menu = {"配置管理", "商场配置"}, button = "详情")
     @GetMapping("/mall")
@@ -31,6 +39,12 @@ public class AdminConfigController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 更新商场配置
+     *
+     * @param body 请求内容，JSON 对象，key 为配置项名称，value 为配置值
+     * @return 更新结果
+     */
     @RequiresPermissions("admin:config:mall:updateConfigs")
     @RequiresPermissionsDesc(menu = {"配置管理", "商场配置"}, button = "编辑")
     @PostMapping("/mall")
@@ -41,6 +55,11 @@ public class AdminConfigController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 查询运费配置
+     *
+     * @return 运费配置项键值对
+     */
     @RequiresPermissions("admin:config:express:list")
     @RequiresPermissionsDesc(menu = {"配置管理", "运费配置"}, button = "详情")
     @GetMapping("/express")
@@ -49,6 +68,12 @@ public class AdminConfigController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 更新运费配置
+     *
+     * @param body 请求内容，JSON 对象，key 为配置项名称，value 为配置值
+     * @return 更新结果
+     */
     @RequiresPermissions("admin:config:express:updateConfigs")
     @RequiresPermissionsDesc(menu = {"配置管理", "运费配置"}, button = "编辑")
     @PostMapping("/express")
@@ -59,6 +84,11 @@ public class AdminConfigController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 查询订单配置
+     *
+     * @return 订单配置项键值对
+     */
     @RequiresPermissions("admin:config:order:list")
     @RequiresPermissionsDesc(menu = {"配置管理", "订单配置"}, button = "详情")
     @GetMapping("/order")
@@ -67,6 +97,12 @@ public class AdminConfigController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 更新订单配置
+     *
+     * @param body 请求内容，JSON 对象，key 为配置项名称，value 为配置值
+     * @return 更新结果
+     */
     @RequiresPermissions("admin:config:order:updateConfigs")
     @RequiresPermissionsDesc(menu = {"配置管理", "订单配置"}, button = "编辑")
     @PostMapping("/order")
@@ -76,6 +112,11 @@ public class AdminConfigController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 查询小程序配置
+     *
+     * @return 小程序配置项键值对
+     */
     @RequiresPermissions("admin:config:wx:list")
     @RequiresPermissionsDesc(menu = {"配置管理", "小程序配置"}, button = "详情")
     @GetMapping("/wx")
@@ -84,6 +125,12 @@ public class AdminConfigController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 更新小程序配置
+     *
+     * @param body 请求内容，JSON 对象，key 为配置项名称，value 为配置值
+     * @return 更新结果
+     */
     @RequiresPermissions("admin:config:wx:updateConfigs")
     @RequiresPermissionsDesc(menu = {"配置管理", "小程序配置"}, button = "编辑")
     @PostMapping("/wx")

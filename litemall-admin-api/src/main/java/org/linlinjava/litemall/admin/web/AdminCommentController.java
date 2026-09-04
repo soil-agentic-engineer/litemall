@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 商品评论管理
+ */
 @RestController
 @RequestMapping("/admin/comment")
 @Validated
@@ -24,6 +27,17 @@ public class AdminCommentController {
     @Autowired
     private LitemallCommentService commentService;
 
+    /**
+     * 查询商品评论列表
+     *
+     * @param userId  用户ID
+     * @param valueId 商品ID
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 商品评论列表及分页信息
+     */
     @RequiresPermissions("admin:comment:list")
     @RequiresPermissionsDesc(menu = {"商品管理", "评论管理"}, button = "查询")
     @GetMapping("/list")
@@ -36,6 +50,12 @@ public class AdminCommentController {
         return ResponseUtil.okList(commentList);
     }
 
+    /**
+     * 删除商品评论
+     *
+     * @param comment 评论信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:comment:delete")
     @RequiresPermissionsDesc(menu = {"商品管理", "评论管理"}, button = "删除")
     @PostMapping("/delete")

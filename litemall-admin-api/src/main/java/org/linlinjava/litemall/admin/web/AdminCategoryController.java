@@ -19,6 +19,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 商品类目管理
+ */
 @RestController
 @RequestMapping("/admin/category")
 @Validated
@@ -28,6 +31,11 @@ public class AdminCategoryController {
     @Autowired
     private LitemallCategoryService categoryService;
 
+    /**
+     * 查询商品类目列表，按一级类目及其下属二级类目的树形结构返回
+     *
+     * @return 类目树，一级类目下包含 children 二级类目列表
+     */
     @RequiresPermissions("admin:category:list")
     @RequiresPermissionsDesc(menu = {"商场管理", "类目管理"}, button = "查询")
     @GetMapping("/list")
@@ -90,6 +98,12 @@ public class AdminCategoryController {
         return null;
     }
 
+    /**
+     * 新增商品类目
+     *
+     * @param category 类目信息，必填字段：name、level；level 为 L2 时 pid 必填
+     * @return 新增后的类目信息
+     */
     @RequiresPermissions("admin:category:create")
     @RequiresPermissionsDesc(menu = {"商场管理", "类目管理"}, button = "添加")
     @PostMapping("/create")
@@ -102,6 +116,12 @@ public class AdminCategoryController {
         return ResponseUtil.ok(category);
     }
 
+    /**
+     * 查询商品类目详情
+     *
+     * @param id 类目ID
+     * @return 类目信息
+     */
     @RequiresPermissions("admin:category:read")
     @RequiresPermissionsDesc(menu = {"商场管理", "类目管理"}, button = "详情")
     @GetMapping("/read")
@@ -110,6 +130,12 @@ public class AdminCategoryController {
         return ResponseUtil.ok(category);
     }
 
+    /**
+     * 编辑商品类目
+     *
+     * @param category 类目信息，必填字段：id、name、level
+     * @return 编辑结果
+     */
     @RequiresPermissions("admin:category:update")
     @RequiresPermissionsDesc(menu = {"商场管理", "类目管理"}, button = "编辑")
     @PostMapping("/update")
@@ -125,6 +151,12 @@ public class AdminCategoryController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 删除商品类目
+     *
+     * @param category 类目信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:category:delete")
     @RequiresPermissionsDesc(menu = {"商场管理", "类目管理"}, button = "删除")
     @PostMapping("/delete")
@@ -137,6 +169,11 @@ public class AdminCategoryController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 查询所有一级类目，返回 value/label 形式的下拉选项
+     *
+     * @return 一级类目选项列表，value 为类目ID，label 为类目名称
+     */
     @RequiresPermissions("admin:category:list")
     @GetMapping("/l1")
     public Object catL1() {

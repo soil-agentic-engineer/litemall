@@ -1,6 +1,5 @@
 package org.linlinjava.litemall.admin.web;
 
-import io.swagger.models.auth.In;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.shiro.authz.annotation.RequiresPermissions;
@@ -25,6 +24,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 专题管理
+ */
 @RestController
 @RequestMapping("/admin/topic")
 @Validated
@@ -36,6 +38,17 @@ public class AdminTopicController {
     @Autowired
     private LitemallGoodsService goodsService;
 
+    /**
+     * 查询专题列表
+     *
+     * @param title    专题标题，支持模糊匹配
+     * @param subtitle 专题子标题，支持模糊匹配
+     * @param page     页码，默认 1
+     * @param limit    每页条数，默认 10
+     * @param sort     排序字段，可选 id、add_time、price，默认 add_time
+     * @param order    排序方式，asc 或 desc，默认 desc
+     * @return 专题列表及分页信息
+     */
     @RequiresPermissions("admin:topic:list")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "查询")
     @GetMapping("/list")
@@ -64,6 +77,12 @@ public class AdminTopicController {
         return null;
     }
 
+    /**
+     * 新增专题
+     *
+     * @param topic 专题信息，必填字段：title、content、price
+     * @return 新增后的专题信息
+     */
     @RequiresPermissions("admin:topic:create")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "添加")
     @PostMapping("/create")
@@ -76,6 +95,12 @@ public class AdminTopicController {
         return ResponseUtil.ok(topic);
     }
 
+    /**
+     * 查询专题详情，同时返回专题关联的商品列表
+     *
+     * @param id 专题ID
+     * @return 专题信息 topic 以及关联商品列表 goodsList
+     */
     @RequiresPermissions("admin:topic:read")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "详情")
     @GetMapping("/read")
@@ -94,6 +119,12 @@ public class AdminTopicController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 编辑专题
+     *
+     * @param topic 专题信息，必填字段：id、title、content、price
+     * @return 编辑后的专题信息
+     */
     @RequiresPermissions("admin:topic:update")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "编辑")
     @PostMapping("/update")
@@ -108,6 +139,12 @@ public class AdminTopicController {
         return ResponseUtil.ok(topic);
     }
 
+    /**
+     * 删除专题
+     *
+     * @param topic 专题信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:topic:delete")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "删除")
     @PostMapping("/delete")
@@ -116,6 +153,12 @@ public class AdminTopicController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 批量删除专题
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:topic:batch-delete")
     @RequiresPermissionsDesc(menu = {"推广管理", "专题管理"}, button = "批量删除")
     @PostMapping("/batch-delete")

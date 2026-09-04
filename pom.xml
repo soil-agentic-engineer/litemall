@@ -188,7 +188,6 @@
     </dependencyManagement>
 
     <dependencies>
-
         <!-- 热部署模块 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

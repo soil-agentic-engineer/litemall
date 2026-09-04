@@ -18,6 +18,9 @@ import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * 品牌管理
+ */
 @RestController
 @RequestMapping("/admin/brand")
 @Validated
@@ -27,6 +30,17 @@ public class AdminBrandController {
     @Autowired
     private LitemallBrandService brandService;
 
+    /**
+     * 查询品牌列表
+     *
+     * @param id    品牌ID，精确匹配
+     * @param name  品牌名称，支持模糊匹配
+     * @param page  页码，默认 1
+     * @param limit 每页条数，默认 10
+     * @param sort  排序字段，默认 add_time
+     * @param order 排序方式，asc 或 desc，默认 desc
+     * @return 品牌列表及分页信息
+     */
     @RequiresPermissions("admin:brand:list")
     @RequiresPermissionsDesc(menu = {"商场管理", "品牌管理"}, button = "查询")
     @GetMapping("/list")
@@ -57,6 +71,12 @@ public class AdminBrandController {
         return null;
     }
 
+    /**
+     * 新增品牌
+     *
+     * @param brand 品牌信息，必填字段：name、desc、floorPrice
+     * @return 新增后的品牌信息
+     */
     @RequiresPermissions("admin:brand:create")
     @RequiresPermissionsDesc(menu = {"商场管理", "品牌管理"}, button = "添加")
     @PostMapping("/create")
@@ -69,6 +89,12 @@ public class AdminBrandController {
         return ResponseUtil.ok(brand);
     }
 
+    /**
+     * 查询品牌详情
+     *
+     * @param id 品牌ID
+     * @return 品牌信息
+     */
     @RequiresPermissions("admin:brand:read")
     @RequiresPermissionsDesc(menu = {"商场管理", "品牌管理"}, button = "详情")
     @GetMapping("/read")
@@ -77,6 +103,12 @@ public class AdminBrandController {
         return ResponseUtil.ok(brand);
     }
 
+    /**
+     * 编辑品牌
+     *
+     * @param brand 品牌信息，必填字段：id、name、desc、floorPrice
+     * @return 编辑后的品牌信息
+     */
     @RequiresPermissions("admin:brand:update")
     @RequiresPermissionsDesc(menu = {"商场管理", "品牌管理"}, button = "编辑")
     @PostMapping("/update")
@@ -91,6 +123,12 @@ public class AdminBrandController {
         return ResponseUtil.ok(brand);
     }
 
+    /**
+     * 删除品牌
+     *
+     * @param brand 品牌信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:brand:delete")
     @RequiresPermissionsDesc(menu = {"商场管理", "品牌管理"}, button = "删除")
     @PostMapping("/delete")

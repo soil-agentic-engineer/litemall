@@ -1,0 +1,6860 @@
+openapi: 3.0.1
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+paths:
+  /wx/storage/upload:
+    post:
+      tags:
+      - wx-storage-controller
+      operationId: upload
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+              - file
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/search/clearhistory:
+    post:
+      tags:
+      - wx-search-controller
+      operationId: clearhistory
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/submit:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: submit
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/refund:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: refund
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/prepay:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: prepay
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/pay-notify:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: payNotify
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/h5pay:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: h5pay
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/delete:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: delete
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/confirm:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: confirm
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/comment:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: comment
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/cancel:
+    post:
+      tags:
+      - wx-order-controller
+      operationId: cancel
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/msg/config:
+    get:
+      tags:
+      - wx-msg-controller
+      operationId: config_1
+      parameters:
+      - name: signature
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: timestamp
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: nonce
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: echostr
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            text/plain;charset=utf-8:
+              schema:
+                type: string
+    post:
+      tags:
+      - wx-msg-controller
+      operationId: config
+      responses:
+        200:
+          description: OK
+          content:
+            application/xml;charset=utf-8:
+              schema:
+                type: string
+  /wx/footprint/delete:
+    post:
+      tags:
+      - wx-footprint-controller
+      operationId: delete_1
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/feedback/submit:
+    post:
+      tags:
+      - wx-feedback-controller
+      operationId: submit_1
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallFeedback'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/coupon/receive:
+    post:
+      tags:
+      - wx-coupon-controller
+      operationId: receive
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/coupon/exchange:
+    post:
+      tags:
+      - wx-coupon-controller
+      operationId: exchange
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/comment/post:
+    post:
+      tags:
+      - wx-comment-controller
+      operationId: post
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallComment'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/collect/addordelete:
+    post:
+      tags:
+      - wx-collect-controller
+      operationId: addordelete
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/update:
+    post:
+      tags:
+      - wx-cart-controller
+      operationId: update
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCart'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/fastadd:
+    post:
+      tags:
+      - wx-cart-controller
+      operationId: fastadd
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCart'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/delete:
+    post:
+      tags:
+      - wx-cart-controller
+      operationId: delete_2
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/checked:
+    post:
+      tags:
+      - wx-cart-controller
+      operationId: checked
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/add:
+    post:
+      tags:
+      - wx-cart-controller
+      operationId: add
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCart'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/reset:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: reset
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/resetPhone:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: resetPhone
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/register:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/regCaptcha:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: registerCaptcha
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/profile:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: profile
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/logout:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: logout
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/login:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/login_by_weixin:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: loginByWeixin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WxLoginInfo'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/captcha:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: captcha
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/bindPhone:
+    post:
+      tags:
+      - wx-auth-controller
+      operationId: bindPhone
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/aftersale/submit:
+    post:
+      tags:
+      - wx-aftersale-controller
+      operationId: submit_2
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAftersale'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/aftersale/cancel:
+    post:
+      tags:
+      - wx-aftersale-controller
+      operationId: cancel_1
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAftersale'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/address/save:
+    post:
+      tags:
+      - wx-address-controller
+      operationId: save
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAddress'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/address/delete:
+    post:
+      tags:
+      - wx-address-controller
+      operationId: delete_3
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAddress'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/user/update:
+    post:
+      tags:
+      - admin-user-controller
+      operationId: userUpdate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallUser'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/update:
+    post:
+      tags:
+      - admin-topic-controller
+      operationId: update_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallTopic'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/delete:
+    post:
+      tags:
+      - admin-topic-controller
+      operationId: delete_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallTopic'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/create:
+    post:
+      tags:
+      - admin-topic-controller
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallTopic'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/batch-delete:
+    post:
+      tags:
+      - admin-topic-controller
+      operationId: batchDelete
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/storage/update:
+    post:
+      tags:
+      - admin-storage-controller
+      operationId: update_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallStorage'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/storage/read:
+    post:
+      tags:
+      - admin-storage-controller
+      operationId: read
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/storage/delete:
+    post:
+      tags:
+      - admin-storage-controller
+      operationId: delete_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallStorage'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/storage/create:
+    post:
+      tags:
+      - admin-storage-controller
+      operationId: create_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+              - file
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/update:
+    post:
+      tags:
+      - admin-role-controller
+      operationId: update_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallRole'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/permissions:
+    get:
+      tags:
+      - admin-role-controller
+      operationId: getPermissions
+      parameters:
+      - name: roleId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-role-controller
+      operationId: updatePermissions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/delete:
+    post:
+      tags:
+      - admin-role-controller
+      operationId: delete_6
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallRole'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/create:
+    post:
+      tags:
+      - admin-role-controller
+      operationId: create_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallRole'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/rmnotice:
+    post:
+      tags:
+      - admin-profile-controller
+      operationId: rmNotice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/password:
+    post:
+      tags:
+      - admin-profile-controller
+      operationId: create_3
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/catnotice:
+    post:
+      tags:
+      - admin-profile-controller
+      operationId: catNotice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/brmnotice:
+    post:
+      tags:
+      - admin-profile-controller
+      operationId: brmNotice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/bcatnotice:
+    post:
+      tags:
+      - admin-profile-controller
+      operationId: bcatNotice
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/ship:
+    post:
+      tags:
+      - admin-order-controller
+      operationId: ship
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/reply:
+    post:
+      tags:
+      - admin-order-controller
+      operationId: reply
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/refund:
+    post:
+      tags:
+      - admin-order-controller
+      operationId: refund_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/pay:
+    post:
+      tags:
+      - admin-order-controller
+      operationId: pay
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/delete:
+    post:
+      tags:
+      - admin-order-controller
+      operationId: delete_7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/update:
+    post:
+      tags:
+      - admin-notice-controller
+      operationId: update_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallNotice'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/delete:
+    post:
+      tags:
+      - admin-notice-controller
+      operationId: delete_8
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallNotice'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/create:
+    post:
+      tags:
+      - admin-notice-controller
+      operationId: create_4
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallNotice'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/batch-delete:
+    post:
+      tags:
+      - admin-notice-controller
+      operationId: batchDelete_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/keyword/update:
+    post:
+      tags:
+      - admin-keyword-controller
+      operationId: update_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallKeyword'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/keyword/delete:
+    post:
+      tags:
+      - admin-keyword-controller
+      operationId: delete_9
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallKeyword'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/keyword/create:
+    post:
+      tags:
+      - admin-keyword-controller
+      operationId: create_5
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallKeyword'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/issue/update:
+    post:
+      tags:
+      - admin-issue-controller
+      operationId: update_6
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallIssue'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/issue/delete:
+    post:
+      tags:
+      - admin-issue-controller
+      operationId: delete_10
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallIssue'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/issue/create:
+    post:
+      tags:
+      - admin-issue-controller
+      operationId: create_6
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallIssue'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/write:
+    post:
+      tags:
+      - admin-index-controller
+      operationId: write
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/groupon/update:
+    post:
+      tags:
+      - admin-groupon-controller
+      operationId: update_7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallGrouponRules'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/groupon/delete:
+    post:
+      tags:
+      - admin-groupon-controller
+      operationId: delete_11
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallGrouponRules'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/groupon/create:
+    post:
+      tags:
+      - admin-groupon-controller
+      operationId: create_7
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallGrouponRules'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/update:
+    post:
+      tags:
+      - admin-goods-controller
+      operationId: update_8
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoodsAllinone'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/delete:
+    post:
+      tags:
+      - admin-goods-controller
+      operationId: delete_12
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallGoods'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/create:
+    post:
+      tags:
+      - admin-goods-controller
+      operationId: create_8
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoodsAllinone'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/update:
+    post:
+      tags:
+      - admin-coupon-controller
+      operationId: update_9
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCoupon'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/delete:
+    post:
+      tags:
+      - admin-coupon-controller
+      operationId: delete_13
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCoupon'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/create:
+    post:
+      tags:
+      - admin-coupon-controller
+      operationId: create_9
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCoupon'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/config/wx:
+    get:
+      tags:
+      - admin-config-controller
+      operationId: listWx
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-config-controller
+      operationId: updateWx
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/config/order:
+    get:
+      tags:
+      - admin-config-controller
+      operationId: lisOrder
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-config-controller
+      operationId: updateOrder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/config/mall:
+    get:
+      tags:
+      - admin-config-controller
+      operationId: listMall
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-config-controller
+      operationId: updateMall
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/config/express:
+    get:
+      tags:
+      - admin-config-controller
+      operationId: listExpress
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-config-controller
+      operationId: updateExpress
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/comment/delete:
+    post:
+      tags:
+      - admin-comment-controller
+      operationId: delete_14
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallComment'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/update:
+    post:
+      tags:
+      - admin-category-controller
+      operationId: update_10
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCategory'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/delete:
+    post:
+      tags:
+      - admin-category-controller
+      operationId: delete_15
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCategory'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/create:
+    post:
+      tags:
+      - admin-category-controller
+      operationId: create_10
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallCategory'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/brand/update:
+    post:
+      tags:
+      - admin-brand-controller
+      operationId: update_11
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallBrand'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/brand/delete:
+    post:
+      tags:
+      - admin-brand-controller
+      operationId: delete_16
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallBrand'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/brand/create:
+    post:
+      tags:
+      - admin-brand-controller
+      operationId: create_11
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallBrand'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/logout:
+    post:
+      tags:
+      - admin-auth-controller
+      operationId: logout_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/login:
+    post:
+      tags:
+      - admin-auth-controller
+      operationId: login_1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/reject:
+    post:
+      tags:
+      - admin-aftersale-controller
+      operationId: reject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAftersale'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/refund:
+    post:
+      tags:
+      - admin-aftersale-controller
+      operationId: refund_2
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAftersale'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/recept:
+    post:
+      tags:
+      - admin-aftersale-controller
+      operationId: recept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAftersale'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/batch-reject:
+    post:
+      tags:
+      - admin-aftersale-controller
+      operationId: batchReject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/batch-recept:
+    post:
+      tags:
+      - admin-aftersale-controller
+      operationId: batchRecept
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/admin/update:
+    post:
+      tags:
+      - admin-admin-controller
+      operationId: update_12
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAdmin'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/admin/delete:
+    post:
+      tags:
+      - admin-admin-controller
+      operationId: delete_17
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAdmin'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/admin/create:
+    post:
+      tags:
+      - admin-admin-controller
+      operationId: create_12
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAdmin'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/ad/update:
+    post:
+      tags:
+      - admin-ad-controller
+      operationId: update_13
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAd'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/ad/delete:
+    post:
+      tags:
+      - admin-ad-controller
+      operationId: delete_18
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAd'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/ad/create:
+    post:
+      tags:
+      - admin-ad-controller
+      operationId: create_13
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LitemallAd'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/user/index:
+    get:
+      tags:
+      - wx-user-controller
+      operationId: list
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/topic/related:
+    get:
+      tags:
+      - wx-topic-controller
+      operationId: related
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/topic/list:
+    get:
+      tags:
+      - wx-topic-controller
+      operationId: list_1
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/topic/detail:
+    get:
+      tags:
+      - wx-topic-controller
+      operationId: detail
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/storage/fetch/{key}:
+    get:
+      tags:
+      - wx-storage-controller
+      operationId: fetch
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+  /wx/storage/download/{key}:
+    get:
+      tags:
+      - wx-storage-controller
+      operationId: download
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+  /wx/search/index:
+    get:
+      tags:
+      - wx-search-controller
+      operationId: index
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/search/helper:
+    get:
+      tags:
+      - wx-search-controller
+      operationId: helper
+      parameters:
+      - name: keyword
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/list:
+    get:
+      tags:
+      - wx-order-controller
+      operationId: list_2
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: showType
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/goods:
+    get:
+      tags:
+      - wx-order-controller
+      operationId: goods
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: ogid
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/order/detail:
+    get:
+      tags:
+      - wx-order-controller
+      operationId: detail_1
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: orderId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/issue/list:
+    get:
+      tags:
+      - wx-issue-controller
+      operationId: list_3
+      parameters:
+      - name: question
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/index/index:
+    get:
+      tags:
+      - wx-index-controller
+      operationId: index_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/home/index:
+    get:
+      tags:
+      - wx-home-controller
+      operationId: index_2
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/home/cache:
+    get:
+      tags:
+      - wx-home-controller
+      operationId: cache
+      parameters:
+      - name: key
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/home/about:
+    get:
+      tags:
+      - wx-home-controller
+      operationId: about
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/groupon/my:
+    get:
+      tags:
+      - wx-groupon-controller
+      operationId: my
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: showType
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 0
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/groupon/list:
+    get:
+      tags:
+      - wx-groupon-controller
+      operationId: list_4
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/groupon/join:
+    get:
+      tags:
+      - wx-groupon-controller
+      operationId: join
+      parameters:
+      - name: grouponId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/groupon/detail:
+    get:
+      tags:
+      - wx-groupon-controller
+      operationId: detail_2
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: grouponId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/goods/related:
+    get:
+      tags:
+      - wx-goods-controller
+      operationId: related_1
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/goods/list:
+    get:
+      tags:
+      - wx-goods-controller
+      operationId: list_5
+      parameters:
+      - name: categoryId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: brandId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: keyword
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: isNew
+        in: query
+        required: true
+        schema:
+          type: boolean
+      - name: isHot
+        in: query
+        required: true
+        schema:
+          type: boolean
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/goods/detail:
+    get:
+      tags:
+      - wx-goods-controller
+      operationId: detail_3
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/goods/count:
+    get:
+      tags:
+      - wx-goods-controller
+      operationId: count
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/goods/category:
+    get:
+      tags:
+      - wx-goods-controller
+      operationId: category
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/footprint/list:
+    get:
+      tags:
+      - wx-footprint-controller
+      operationId: list_6
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/coupon/selectlist:
+    get:
+      tags:
+      - wx-coupon-controller
+      operationId: selectlist
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: cartId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: grouponRulesId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/coupon/mylist:
+    get:
+      tags:
+      - wx-coupon-controller
+      operationId: mylist
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/coupon/list:
+    get:
+      tags:
+      - wx-coupon-controller
+      operationId: list_7
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/comment/list:
+    get:
+      tags:
+      - wx-comment-controller
+      operationId: list_8
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+          format: byte
+      - name: valueId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: showType
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/comment/count:
+    get:
+      tags:
+      - wx-comment-controller
+      operationId: count_1
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+          format: byte
+      - name: valueId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/collect/list:
+    get:
+      tags:
+      - wx-collect-controller
+      operationId: list_9
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+          format: byte
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/catalog/index:
+    get:
+      tags:
+      - wx-catalog-controller
+      operationId: index_3
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/catalog/getsecondcategory:
+    get:
+      tags:
+      - wx-catalog-controller
+      operationId: getSecondCategory
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/catalog/getfirstcategory:
+    get:
+      tags:
+      - wx-catalog-controller
+      operationId: getFirstCategory
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/catalog/current:
+    get:
+      tags:
+      - wx-catalog-controller
+      operationId: current
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/catalog/all:
+    get:
+      tags:
+      - wx-catalog-controller
+      operationId: queryAll
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/index:
+    get:
+      tags:
+      - wx-cart-controller
+      operationId: index_4
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/goodscount:
+    get:
+      tags:
+      - wx-cart-controller
+      operationId: goodscount
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/cart/checkout:
+    get:
+      tags:
+      - wx-cart-controller
+      operationId: checkout
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: cartId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: addressId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: couponId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: userCouponId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: grouponRulesId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/brand/list:
+    get:
+      tags:
+      - wx-brand-controller
+      operationId: list_10
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/brand/detail:
+    get:
+      tags:
+      - wx-brand-controller
+      operationId: detail_4
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/auth/info:
+    get:
+      tags:
+      - wx-auth-controller
+      operationId: info
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/aftersale/list:
+    get:
+      tags:
+      - wx-aftersale-controller
+      operationId: list_11
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/aftersale/detail:
+    get:
+      tags:
+      - wx-aftersale-controller
+      operationId: detail_5
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: orderId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/address/list:
+    get:
+      tags:
+      - wx-address-controller
+      operationId: list_12
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /wx/address/detail:
+    get:
+      tags:
+      - wx-address-controller
+      operationId: detail_6
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /v2/api-docs-ext:
+    get:
+      tags:
+      - swagger-bootstrap-ui-controller
+      operationId: apiSorts
+      parameters:
+      - name: group
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: string
+            application/hal+json:
+              schema:
+                type: string
+  /admin/user/list:
+    get:
+      tags:
+      - admin-user-controller
+      operationId: list_13
+      parameters:
+      - name: username
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: mobile
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/user/detail:
+    get:
+      tags:
+      - admin-user-controller
+      operationId: userDetail
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/read:
+    get:
+      tags:
+      - admin-topic-controller
+      operationId: read_1
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/topic/list:
+    get:
+      tags:
+      - admin-topic-controller
+      operationId: list_14
+      parameters:
+      - name: title
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: subtitle
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/storage/list:
+    get:
+      tags:
+      - admin-storage-controller
+      operationId: list_15
+      parameters:
+      - name: key
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/stat/user:
+    get:
+      tags:
+      - admin-stat-controller
+      operationId: statUser
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/stat/order:
+    get:
+      tags:
+      - admin-stat-controller
+      operationId: statOrder
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/stat/goods:
+    get:
+      tags:
+      - admin-stat-controller
+      operationId: statGoods
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/read:
+    get:
+      tags:
+      - admin-role-controller
+      operationId: read_2
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/options:
+    get:
+      tags:
+      - admin-role-controller
+      operationId: options
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/role/list:
+    get:
+      tags:
+      - admin-role-controller
+      operationId: list_16
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/region/list:
+    get:
+      tags:
+      - admin-region-controller
+      operationId: list_17
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/region/clist:
+    get:
+      tags:
+      - admin-region-controller
+      operationId: clist
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/nnotice:
+    get:
+      tags:
+      - admin-profile-controller
+      operationId: nNotice
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/profile/lsnotice:
+    get:
+      tags:
+      - admin-profile-controller
+      operationId: lsNotice
+      parameters:
+      - name: title
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/list:
+    get:
+      tags:
+      - admin-order-controller
+      operationId: list_18
+      parameters:
+      - name: nickname
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: consignee
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: orderSn
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: start
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: end
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: orderStatusArray
+        in: query
+        required: false
+        schema:
+          type: array
+          items:
+            type: integer
+            format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/detail:
+    get:
+      tags:
+      - admin-order-controller
+      operationId: detail_7
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/order/channel:
+    get:
+      tags:
+      - admin-order-controller
+      operationId: channel
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/read:
+    get:
+      tags:
+      - admin-notice-controller
+      operationId: read_3
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/notice/list:
+    get:
+      tags:
+      - admin-notice-controller
+      operationId: list_19
+      parameters:
+      - name: title
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: content
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/log/list:
+    get:
+      tags:
+      - admin-log-controller
+      operationId: list_20
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/keyword/read:
+    get:
+      tags:
+      - admin-keyword-controller
+      operationId: read_4
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/keyword/list:
+    get:
+      tags:
+      - admin-keyword-controller
+      operationId: list_21
+      parameters:
+      - name: keyword
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: url
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/issue/read:
+    get:
+      tags:
+      - admin-issue-controller
+      operationId: read_5
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/issue/list:
+    get:
+      tags:
+      - admin-issue-controller
+      operationId: list_22
+      parameters:
+      - name: question
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/read:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: read_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/history/list:
+    get:
+      tags:
+      - admin-history-controller
+      operationId: list_23
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: keyword
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/groupon/list:
+    get:
+      tags:
+      - admin-groupon-controller
+      operationId: list_24
+      parameters:
+      - name: goodsId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/groupon/listRecord:
+    get:
+      tags:
+      - admin-groupon-controller
+      operationId: listRecord
+      parameters:
+      - name: grouponRuleId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/list:
+    get:
+      tags:
+      - admin-goods-controller
+      operationId: list_25
+      parameters:
+      - name: goodsId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: goodsSn
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/detail:
+    get:
+      tags:
+      - admin-goods-controller
+      operationId: detail_8
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/goods/catAndBrand:
+    get:
+      tags:
+      - admin-goods-controller
+      operationId: list2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/footprint/list:
+    get:
+      tags:
+      - admin-footprint-controller
+      operationId: list_26
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: goodsId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/feedback/list:
+    get:
+      tags:
+      - admin-feedback-controller
+      operationId: list_27
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: username
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/dashboard:
+    get:
+      tags:
+      - admin-dashbord-controller
+      operationId: info_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/read:
+    get:
+      tags:
+      - admin-coupon-controller
+      operationId: read_7
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/list:
+    get:
+      tags:
+      - admin-coupon-controller
+      operationId: list_28
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/coupon/listuser:
+    get:
+      tags:
+      - admin-coupon-controller
+      operationId: listuser
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: couponId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/comment/list:
+    get:
+      tags:
+      - admin-comment-controller
+      operationId: list_29
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: valueId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/collect/list:
+    get:
+      tags:
+      - admin-collect-controller
+      operationId: list_30
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: valueId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/read:
+    get:
+      tags:
+      - admin-category-controller
+      operationId: read_8
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/list:
+    get:
+      tags:
+      - admin-category-controller
+      operationId: list_31
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/category/l1:
+    get:
+      tags:
+      - admin-category-controller
+      operationId: catL1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/brand/read:
+    get:
+      tags:
+      - admin-brand-controller
+      operationId: read_9
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/brand/list:
+    get:
+      tags:
+      - admin-brand-controller
+      operationId: list_32
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/kaptcha:
+    get:
+      tags:
+      - admin-auth-controller
+      operationId: kaptcha
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/info:
+    get:
+      tags:
+      - admin-auth-controller
+      operationId: info_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/index:
+    get:
+      tags:
+      - admin-auth-controller
+      operationId: pageIndex
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/403:
+    get:
+      tags:
+      - admin-auth-controller
+      operationId: page403
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/auth/401:
+    get:
+      tags:
+      - admin-auth-controller
+      operationId: page401
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/aftersale/list:
+    get:
+      tags:
+      - admin-aftersale-controller
+      operationId: list_33
+      parameters:
+      - name: orderId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: aftersaleSn
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/admin/read:
+    get:
+      tags:
+      - admin-admin-controller
+      operationId: read_10
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/admin/list:
+    get:
+      tags:
+      - admin-admin-controller
+      operationId: list_34
+      parameters:
+      - name: username
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/address/list:
+    get:
+      tags:
+      - admin-address-controller
+      operationId: list_35
+      parameters:
+      - name: userId
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/ad/read:
+    get:
+      tags:
+      - admin-ad-controller
+      operationId: read_11
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int32
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/ad/list:
+    get:
+      tags:
+      - admin-ad-controller
+      operationId: list_36
+      parameters:
+      - name: name
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: content
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 10
+      - name: sort
+        in: query
+        required: false
+        schema:
+          type: string
+          default: add_time
+      - name: order
+        in: query
+        required: false
+        schema:
+          type: string
+          default: desc
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /swagger-resources:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    put:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    post:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    delete:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    options:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    head:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+    patch:
+      tags:
+      - api-resource-controller
+      operationId: swaggerResources_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResource'
+  /swagger-resources/configuration/ui:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    put:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    post:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    delete:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    options:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    head:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+    patch:
+      tags:
+      - api-resource-controller
+      operationId: uiConfiguration_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/UiConfiguration'
+  /swagger-resources/configuration/security:
+    get:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    put:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    post:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    delete:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    options:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    head:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+    patch:
+      tags:
+      - api-resource-controller
+      operationId: securityConfiguration_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/SecurityConfiguration'
+  /swagger-resources-ext:
+    get:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_7
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    put:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_10
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    post:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_9
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    delete:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_12
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    options:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_13
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    head:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_8
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+    patch:
+      tags:
+      - swagger-bootstrap-ui-resource-ext-controller
+      operationId: swaggerResources_11
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SwaggerResourceExt'
+  /admin/index/user:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: user
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: user_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: user_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: user_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: user_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: user_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: user_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/index:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: index_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: index_8
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: index_7
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: index_10
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: index_11
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: index_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: index_9
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/guest:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: guest
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: guest_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: guest_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: guest_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: guest_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: guest_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: guest_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/authn:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: authn
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: authn_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: authn_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: authn_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: authn_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: authn_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: authn_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/admin:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: admin
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: admin_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: admin_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: admin_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: admin_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: admin_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: admin_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+  /admin/index/admin2:
+    get:
+      tags:
+      - admin-index-controller
+      operationId: admin2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    put:
+      tags:
+      - admin-index-controller
+      operationId: admin2_3
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    post:
+      tags:
+      - admin-index-controller
+      operationId: admin2_2
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    delete:
+      tags:
+      - admin-index-controller
+      operationId: admin2_5
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    options:
+      tags:
+      - admin-index-controller
+      operationId: admin2_6
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    head:
+      tags:
+      - admin-index-controller
+      operationId: admin2_1
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+    patch:
+      tags:
+      - admin-index-controller
+      operationId: admin2_4
+      responses:
+        200:
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: object
+components:
+  schemas:
+    LitemallFeedback:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        userId:
+          type: integer
+          format: int32
+        username:
+          type: string
+        mobile:
+          type: string
+        feedType:
+          type: string
+        content:
+          type: string
+        status:
+          type: integer
+          format: int32
+        hasPicture:
+          type: boolean
+        picUrls:
+          type: array
+          items:
+            type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallComment:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        valueId:
+          type: integer
+          format: int32
+        type:
+          type: string
+          format: byte
+        content:
+          type: string
+        adminContent:
+          type: string
+        userId:
+          type: integer
+          format: int32
+        hasPicture:
+          type: boolean
+        picUrls:
+          type: array
+          items:
+            type: string
+        star:
+          type: integer
+          format: int32
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallCart:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        userId:
+          type: integer
+          format: int32
+        goodsId:
+          type: integer
+          format: int32
+        goodsSn:
+          type: string
+        goodsName:
+          type: string
+        productId:
+          type: integer
+          format: int32
+        price:
+          type: number
+        number:
+          type: integer
+          format: int32
+        specifications:
+          type: array
+          items:
+            type: string
+        checked:
+          type: boolean
+        picUrl:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    UserInfo:
+      type: object
+      properties:
+        nickName:
+          type: string
+        avatarUrl:
+          type: string
+        country:
+          type: string
+        province:
+          type: string
+        city:
+          type: string
+        language:
+          type: string
+        gender:
+          type: string
+          format: byte
+    WxLoginInfo:
+      type: object
+      properties:
+        code:
+          type: string
+        userInfo:
+          $ref: '#/components/schemas/UserInfo'
+    LitemallAftersale:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        aftersaleSn:
+          type: string
+        orderId:
+          type: integer
+          format: int32
+        userId:
+          type: integer
+          format: int32
+        type:
+          type: integer
+          format: int32
+        reason:
+          type: string
+        amount:
+          type: number
+        pictures:
+          type: array
+          items:
+            type: string
+        comment:
+          type: string
+        status:
+          type: integer
+          format: int32
+        handleTime:
+          type: string
+          format: date-time
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallAddress:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        userId:
+          type: integer
+          format: int32
+        province:
+          type: string
+        city:
+          type: string
+        county:
+          type: string
+        addressDetail:
+          type: string
+        areaCode:
+          type: string
+        postalCode:
+          type: string
+        tel:
+          type: string
+        isDefault:
+          type: boolean
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallUser:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        username:
+          type: string
+        password:
+          type: string
+        gender:
+          type: string
+          format: byte
+        birthday:
+          type: string
+          format: date
+        lastLoginTime:
+          type: string
+          format: date-time
+        lastLoginIp:
+          type: string
+        userLevel:
+          type: string
+          format: byte
+        nickname:
+          type: string
+        mobile:
+          type: string
+        avatar:
+          type: string
+        weixinOpenid:
+          type: string
+        sessionKey:
+          type: string
+        status:
+          type: string
+          format: byte
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallTopic:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        title:
+          type: string
+        subtitle:
+          type: string
+        price:
+          type: number
+        readCount:
+          type: string
+        picUrl:
+          type: string
+        sortOrder:
+          type: integer
+          format: int32
+        goods:
+          type: array
+          items:
+            type: integer
+            format: int32
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+        content:
+          type: string
+    LitemallStorage:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        key:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        size:
+          type: integer
+          format: int32
+        url:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallRole:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        desc:
+          type: string
+        enabled:
+          type: boolean
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallNotice:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        title:
+          type: string
+        content:
+          type: string
+        adminId:
+          type: integer
+          format: int32
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallKeyword:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        keyword:
+          type: string
+        url:
+          type: string
+        isHot:
+          type: boolean
+        isDefault:
+          type: boolean
+        sortOrder:
+          type: integer
+          format: int32
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallIssue:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        question:
+          type: string
+        answer:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallGrouponRules:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        goodsId:
+          type: integer
+          format: int32
+        goodsName:
+          type: string
+        picUrl:
+          type: string
+        discount:
+          type: number
+        discountMember:
+          type: integer
+          format: int32
+        expireTime:
+          type: string
+          format: date-time
+        status:
+          type: integer
+          format: int32
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    GoodsAllinone:
+      type: object
+      properties:
+        goods:
+          $ref: '#/components/schemas/LitemallGoods'
+        specifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/LitemallGoodsSpecification'
+        attributes:
+          type: array
+          items:
+            $ref: '#/components/schemas/LitemallGoodsAttribute'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/LitemallGoodsProduct'
+    LitemallGoods:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        goodsSn:
+          type: string
+        name:
+          type: string
+        categoryId:
+          type: integer
+          format: int32
+        brandId:
+          type: integer
+          format: int32
+        gallery:
+          type: array
+          items:
+            type: string
+        keywords:
+          type: string
+        brief:
+          type: string
+        isOnSale:
+          type: boolean
+        sortOrder:
+          type: integer
+          format: int32
+        picUrl:
+          type: string
+        shareUrl:
+          type: string
+        isNew:
+          type: boolean
+        isHot:
+          type: boolean
+        unit:
+          type: string
+        counterPrice:
+          type: number
+        retailPrice:
+          type: number
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+        detail:
+          type: string
+    LitemallGoodsAttribute:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        goodsId:
+          type: integer
+          format: int32
+        attribute:
+          type: string
+        value:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallGoodsProduct:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        goodsId:
+          type: integer
+          format: int32
+        specifications:
+          type: array
+          items:
+            type: string
+        price:
+          type: number
+        number:
+          type: integer
+          format: int32
+        url:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallGoodsSpecification:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        goodsId:
+          type: integer
+          format: int32
+        specification:
+          type: string
+        value:
+          type: string
+        picUrl:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallCoupon:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        desc:
+          type: string
+        tag:
+          type: string
+        total:
+          type: integer
+          format: int32
+        discount:
+          type: number
+        min:
+          type: number
+        limit:
+          type: integer
+          format: int32
+        type:
+          type: integer
+          format: int32
+        status:
+          type: integer
+          format: int32
+        goodsType:
+          type: integer
+          format: int32
+        goodsValue:
+          type: array
+          items:
+            type: integer
+            format: int32
+        code:
+          type: string
+        timeType:
+          type: integer
+          format: int32
+        days:
+          type: integer
+          format: int32
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        keywords:
+          type: string
+        desc:
+          type: string
+        pid:
+          type: integer
+          format: int32
+        iconUrl:
+          type: string
+        picUrl:
+          type: string
+        level:
+          type: string
+        sortOrder:
+          type: string
+          format: byte
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallBrand:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        desc:
+          type: string
+        picUrl:
+          type: string
+        sortOrder:
+          type: string
+          format: byte
+        floorPrice:
+          type: number
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    LitemallAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        username:
+          type: string
+        password:
+          type: string
+        lastLoginIp:
+          type: string
+        lastLoginTime:
+          type: string
+          format: date-time
+        avatar:
+          type: string
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+        roleIds:
+          type: array
+          items:
+            type: integer
+            format: int32
+    LitemallAd:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        link:
+          type: string
+        url:
+          type: string
+        position:
+          type: string
+          format: byte
+        content:
+          type: string
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        enabled:
+          type: boolean
+        addTime:
+          type: string
+          format: date-time
+        updateTime:
+          type: string
+          format: date-time
+        deleted:
+          type: boolean
+    SwaggerResource:
+      type: object
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+        swaggerVersion:
+          type: string
+        location:
+          type: string
+          deprecated: true
+    UiConfiguration:
+      type: object
+      properties:
+        deepLinking:
+          type: boolean
+        displayOperationId:
+          type: boolean
+        defaultModelsExpandDepth:
+          type: integer
+          format: int32
+        defaultModelExpandDepth:
+          type: integer
+          format: int32
+        defaultModelRendering:
+          type: string
+          enum:
+          - example
+          - model
+        displayRequestDuration:
+          type: boolean
+        docExpansion:
+          type: string
+          enum:
+          - none
+          - list
+          - full
+        filter:
+          type: object
+        maxDisplayedTags:
+          type: integer
+          format: int32
+        operationsSorter:
+          type: string
+          enum:
+          - alpha
+          - method
+        showExtensions:
+          type: boolean
+        tagsSorter:
+          type: string
+          enum:
+          - alpha
+        validatorUrl:
+          type: string
+        apisSorter:
+          type: string
+          deprecated: true
+        jsonEditor:
+          type: boolean
+          deprecated: true
+        showRequestHeaders:
+          type: boolean
+          deprecated: true
+        supportedSubmitMethods:
+          type: array
+          items:
+            type: string
+    SecurityConfiguration:
+      type: object
+      properties:
+        apiKey:
+          type: string
+          deprecated: true
+        apiKeyVehicle:
+          type: string
+          deprecated: true
+        apiKeyName:
+          type: string
+          deprecated: true
+        clientId:
+          type: string
+        clientSecret:
+          type: string
+        realm:
+          type: string
+        appName:
+          type: string
+        scopeSeparator:
+          type: string
+        additionalQueryStringParams:
+          type: object
+          additionalProperties:
+            type: object
+        useBasicAuthenticationWithAccessCodeGrant:
+          type: boolean
+    SwaggerResourceExt:
+      type: object
+      properties:
+        order:
+          type: integer
+          format: int32
+        name:
+          type: string
+        url:
+          type: string
+        swaggerVersion:
+          type: string
+        location:
+          type: string
+          deprecated: true

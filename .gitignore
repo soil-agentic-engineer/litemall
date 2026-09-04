@@ -17,7 +17,7 @@
 /.idea/
 /private/
 /storage/
-/litemall.iml
+*.iml
 .checkstyle
 .idea
 *.iws

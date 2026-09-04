@@ -37,6 +37,9 @@ import java.util.*;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.*;
 
+/**
+ * 后台认证与登录
+ */
 @RestController
 @RequestMapping("/admin/auth")
 @Validated
@@ -55,6 +58,12 @@ public class AdminAuthController {
     @Autowired
     private Producer kaptchaProducer;
 
+    /**
+     * 获取图形验证码
+     *
+     * @param request HTTP 请求，验证码文本会存入 session
+     * @return Base64 编码的 data:image/jpeg 图片地址
+     */
     @GetMapping("/kaptcha")
     public Object kaptcha(HttpServletRequest request) {
         String kaptcha = doKaptcha(request);
@@ -83,6 +92,13 @@ public class AdminAuthController {
 
     /*
      *  { username : value, password : value }
+     */
+    /**
+     * 管理员登录
+     *
+     * @param body    请求内容，JSON 格式：{"username": "xxx", "password": "xxx"}
+     * @param request HTTP 请求，用于记录登录IP
+     * @return 登录令牌 token 及管理员信息 adminInfo
      */
     @PostMapping("/login")
     public Object login(@RequestBody String body, HttpServletRequest request) {
@@ -140,6 +156,11 @@ public class AdminAuthController {
     /*
      *
      */
+    /**
+     * 退出登录，需要已认证
+     *
+     * @return 退出结果
+     */
     @RequiresAuthentication
     @PostMapping("/logout")
     public Object logout() {
@@ -151,6 +172,11 @@ public class AdminAuthController {
     }
 
 
+    /**
+     * 获取当前登录管理员的信息与权限
+     *
+     * @return name、avatar、roles 角色列表、perms API 权限列表
+     */
     @RequiresAuthentication
     @GetMapping("/info")
     public Object info() {
@@ -203,16 +229,31 @@ public class AdminAuthController {
         return apis;
     }
 
+    /**
+     * 未登录时的跳转提示
+     *
+     * @return 未登录的错误响应
+     */
     @GetMapping("/401")
     public Object page401() {
         return ResponseUtil.unlogin();
     }
 
+    /**
+     * 登录成功后的默认首页
+     *
+     * @return 空的成功响应
+     */
     @GetMapping("/index")
     public Object pageIndex() {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 无访问权限时的跳转提示
+     *
+     * @return 无权限的错误响应
+     */
     @GetMapping("/403")
     public Object page403() {
         return ResponseUtil.unauthz();

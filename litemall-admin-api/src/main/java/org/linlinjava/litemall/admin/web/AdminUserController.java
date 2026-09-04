@@ -22,6 +22,9 @@ import java.util.List;
 
 import javax.validation.constraints.NotNull;
 
+/**
+ * 会员管理
+ */
 @RestController
 @RequestMapping("/admin/user")
 @Validated
@@ -31,6 +34,17 @@ public class AdminUserController {
     @Autowired
     private LitemallUserService userService;
 
+    /**
+     * 查询会员列表
+     *
+     * @param username 会员名称，支持模糊匹配
+     * @param mobile   手机号码，支持模糊匹配
+     * @param page     页码，默认 1
+     * @param limit    每页条数，默认 10
+     * @param sort     排序字段，默认 add_time
+     * @param order    排序方式，asc 或 desc，默认 desc
+     * @return 会员列表及分页信息
+     */
     @RequiresPermissions("admin:user:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "会员管理"}, button = "查询")
     @GetMapping("/list")
@@ -42,6 +56,12 @@ public class AdminUserController {
         List<LitemallUser> userList = userService.querySelective(username, mobile, page, limit, sort, order);
         return ResponseUtil.okList(userList);
     }
+    /**
+     * 查询会员详情
+     *
+     * @param id 会员ID
+     * @return 会员信息
+     */
     @RequiresPermissions("admin:user:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "会员管理"}, button = "详情")
     @GetMapping("/detail")
@@ -49,6 +69,12 @@ public class AdminUserController {
     	LitemallUser user=userService.findById(id);
         return ResponseUtil.ok(user);
     }
+    /**
+     * 编辑会员信息
+     *
+     * @param user 会员信息，必填字段：id
+     * @return 更新操作影响的行数
+     */
     @RequiresPermissions("admin:user:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "会员管理"}, button = "编辑")
     @PostMapping("/update")

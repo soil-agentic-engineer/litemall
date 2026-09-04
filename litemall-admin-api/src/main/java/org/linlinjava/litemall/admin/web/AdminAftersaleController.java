@@ -33,6 +33,9 @@ import java.util.List;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.ORDER_REFUND_FAILED;
 
+/**
+ * 售后管理
+ */
 @RestController
 @RequestMapping("/admin/aftersale")
 @Validated
@@ -54,6 +57,18 @@ public class AdminAftersaleController {
     @Autowired
     private NotifyService notifyService;
 
+    /**
+     * 查询售后申请列表
+     *
+     * @param orderId    订单ID
+     * @param aftersaleSn 售后编号，支持模糊匹配
+     * @param status     售后状态，0 初始、1 申请中、2 审核通过、3 已退款、4 审核拒绝、5 已取消
+     * @param page       页码，默认 1
+     * @param limit      每页条数，默认 10
+     * @param sort       排序字段，默认 add_time
+     * @param order      排序方式，asc 或 desc，默认 desc
+     * @return 售后申请列表及分页信息
+     */
     @RequiresPermissions("admin:aftersale:list")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "查询")
     @GetMapping("/list")
@@ -66,6 +81,12 @@ public class AdminAftersaleController {
         return ResponseUtil.okList(aftersaleList);
     }
 
+    /**
+     * 售后审核通过，仅处于申请中状态的售后允许通过
+     *
+     * @param aftersale 售后信息，必填字段：id
+     * @return 操作结果
+     */
     @RequiresPermissions("admin:aftersale:recept")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "审核通过")
     @PostMapping("/recept")
@@ -88,6 +109,12 @@ public class AdminAftersaleController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 批量售后审核通过，不存在或非申请中状态的售后会被跳过
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 操作结果
+     */
     @RequiresPermissions("admin:aftersale:batch-recept")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "批量通过")
     @PostMapping("/batch-recept")
@@ -116,6 +143,12 @@ public class AdminAftersaleController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 售后审核拒绝，仅处于申请中状态的售后允许拒绝
+     *
+     * @param aftersale 售后信息，必填字段：id
+     * @return 操作结果
+     */
     @RequiresPermissions("admin:aftersale:reject")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "审核拒绝")
     @PostMapping("/reject")
@@ -138,6 +171,12 @@ public class AdminAftersaleController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 批量售后审核拒绝，不存在或非申请中状态的售后会被跳过
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 操作结果
+     */
     @RequiresPermissions("admin:aftersale:batch-reject")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "批量拒绝")
     @PostMapping("/batch-reject")
@@ -162,6 +201,12 @@ public class AdminAftersaleController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 售后退款，仅处于审核通过状态的售后允许退款；退货退款类型会同时回补库存
+     *
+     * @param aftersale 售后信息，必填字段：id
+     * @return 操作结果
+     */
     @RequiresPermissions("admin:aftersale:refund")
     @RequiresPermissionsDesc(menu = {"商城管理", "售后管理"}, button = "退款")
     @PostMapping("/refund")

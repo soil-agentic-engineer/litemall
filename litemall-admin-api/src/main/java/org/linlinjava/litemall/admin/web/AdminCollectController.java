@@ -18,6 +18,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * 用户收藏管理
+ */
 @RestController
 @RequestMapping("/admin/collect")
 @Validated
@@ -28,6 +31,17 @@ public class AdminCollectController {
     private LitemallCollectService collectService;
 
 
+    /**
+     * 查询用户收藏列表
+     *
+     * @param userId  用户ID
+     * @param valueId 收藏的商品ID
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 用户收藏列表及分页信息
+     */
     @RequiresPermissions("admin:collect:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "用户收藏"}, button = "查询")
     @GetMapping("/list")

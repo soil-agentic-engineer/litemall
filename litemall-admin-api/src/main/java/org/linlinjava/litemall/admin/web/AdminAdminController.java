@@ -24,6 +24,9 @@ import java.util.List;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.*;
 
+/**
+ * 管理员管理
+ */
 @RestController
 @RequestMapping("/admin/admin")
 @Validated
@@ -35,6 +38,16 @@ public class AdminAdminController {
     @Autowired
     private LogHelper logHelper;
 
+    /**
+     * 查询管理员列表
+     *
+     * @param username 管理员名称，支持模糊匹配
+     * @param page     页码，默认 1
+     * @param limit    每页条数，默认 10
+     * @param sort     排序字段，默认 add_time
+     * @param order    排序方式，asc 或 desc，默认 desc
+     * @return 管理员列表及分页信息
+     */
     @RequiresPermissions("admin:admin:list")
     @RequiresPermissionsDesc(menu = {"系统管理", "管理员管理"}, button = "查询")
     @GetMapping("/list")
@@ -62,6 +75,12 @@ public class AdminAdminController {
         return null;
     }
 
+    /**
+     * 新增管理员，密码使用 BCrypt 加密后保存
+     *
+     * @param admin 管理员信息，必填字段：username（只含字母数字）、password（长度不小于 6）
+     * @return 新增后的管理员信息
+     */
     @RequiresPermissions("admin:admin:create")
     @RequiresPermissionsDesc(menu = {"系统管理", "管理员管理"}, button = "添加")
     @PostMapping("/create")
@@ -86,6 +105,12 @@ public class AdminAdminController {
         return ResponseUtil.ok(admin);
     }
 
+    /**
+     * 查询管理员详情
+     *
+     * @param id 管理员ID
+     * @return 管理员信息
+     */
     @RequiresPermissions("admin:admin:read")
     @RequiresPermissionsDesc(menu = {"系统管理", "管理员管理"}, button = "详情")
     @GetMapping("/read")
@@ -94,6 +119,12 @@ public class AdminAdminController {
         return ResponseUtil.ok(admin);
     }
 
+    /**
+     * 编辑管理员，不允许通过该接口修改密码
+     *
+     * @param admin 管理员信息，必填字段：id、username、password（校验用，不会更新）
+     * @return 编辑后的管理员信息
+     */
     @RequiresPermissions("admin:admin:update")
     @RequiresPermissionsDesc(menu = {"系统管理", "管理员管理"}, button = "编辑")
     @PostMapping("/update")
@@ -119,6 +150,12 @@ public class AdminAdminController {
         return ResponseUtil.ok(admin);
     }
 
+    /**
+     * 删除管理员，管理员不能删除自己的账号
+     *
+     * @param admin 管理员信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:admin:delete")
     @RequiresPermissionsDesc(menu = {"系统管理", "管理员管理"}, button = "删除")
     @PostMapping("/delete")

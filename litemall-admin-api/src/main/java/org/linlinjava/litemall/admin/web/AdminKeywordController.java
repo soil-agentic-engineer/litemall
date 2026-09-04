@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.constraints.NotNull;
 import java.util.List;
 
+/**
+ * 关键词管理
+ */
 @RestController
 @RequestMapping("/admin/keyword")
 @Validated
@@ -26,6 +29,17 @@ public class AdminKeywordController {
     @Autowired
     private LitemallKeywordService keywordService;
 
+    /**
+     * 查询关键词列表
+     *
+     * @param keyword 关键词，支持模糊匹配
+     * @param url     跳转链接，支持模糊匹配
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 关键词列表及分页信息
+     */
     @RequiresPermissions("admin:keyword:list")
     @RequiresPermissionsDesc(menu = {"商场管理", "关键词"}, button = "查询")
     @GetMapping("/list")
@@ -46,6 +60,12 @@ public class AdminKeywordController {
         return null;
     }
 
+    /**
+     * 新增关键词
+     *
+     * @param keyword 关键词信息，必填字段：keyword
+     * @return 新增后的关键词信息
+     */
     @RequiresPermissions("admin:keyword:create")
     @RequiresPermissionsDesc(menu = {"商场管理", "关键词"}, button = "添加")
     @PostMapping("/create")
@@ -58,6 +78,12 @@ public class AdminKeywordController {
         return ResponseUtil.ok(keyword);
     }
 
+    /**
+     * 查询关键词详情
+     *
+     * @param id 关键词ID
+     * @return 关键词信息
+     */
     @RequiresPermissions("admin:keyword:read")
     @RequiresPermissionsDesc(menu = {"商场管理", "关键词"}, button = "详情")
     @GetMapping("/read")
@@ -66,6 +92,12 @@ public class AdminKeywordController {
         return ResponseUtil.ok(keyword);
     }
 
+    /**
+     * 编辑关键词
+     *
+     * @param keyword 关键词信息，必填字段：id、keyword
+     * @return 编辑后的关键词信息
+     */
     @RequiresPermissions("admin:keyword:update")
     @RequiresPermissionsDesc(menu = {"商场管理", "关键词"}, button = "编辑")
     @PostMapping("/update")
@@ -80,6 +112,12 @@ public class AdminKeywordController {
         return ResponseUtil.ok(keyword);
     }
 
+    /**
+     * 删除关键词
+     *
+     * @param keyword 关键词信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:keyword:delete")
     @RequiresPermissionsDesc(menu = {"商场管理", "关键词"}, button = "删除")
     @PostMapping("/delete")

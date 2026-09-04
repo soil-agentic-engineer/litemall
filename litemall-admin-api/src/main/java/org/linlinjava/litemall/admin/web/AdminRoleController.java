@@ -1,6 +1,5 @@
 package org.linlinjava.litemall.admin.web;
 
-import io.swagger.models.auth.In;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.shiro.SecurityUtils;
@@ -33,6 +32,9 @@ import java.util.*;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.*;
 
+/**
+ * 角色与权限管理
+ */
 @RestController
 @RequestMapping("/admin/role")
 @Validated
@@ -46,6 +48,16 @@ public class AdminRoleController {
     @Autowired
     private LitemallAdminService adminService;
 
+    /**
+     * 查询角色列表
+     *
+     * @param name  角色名称，支持模糊匹配
+     * @param page  页码，默认 1
+     * @param limit 每页条数，默认 10
+     * @param sort  排序字段，默认 add_time
+     * @param order 排序方式，asc 或 desc，默认 desc
+     * @return 角色列表及分页信息
+     */
     @RequiresPermissions("admin:role:list")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "角色查询")
     @GetMapping("/list")
@@ -58,6 +70,11 @@ public class AdminRoleController {
         return ResponseUtil.okList(roleList);
     }
 
+    /**
+     * 查询所有角色，返回 value/label 形式的下拉选项
+     *
+     * @return 角色选项列表，value 为角色ID，label 为角色名称
+     */
     @GetMapping("/options")
     public Object options() {
         List<LitemallRole> roleList = roleService.queryAll();
@@ -73,6 +90,12 @@ public class AdminRoleController {
         return ResponseUtil.okList(options);
     }
 
+    /**
+     * 查询角色详情
+     *
+     * @param id 角色ID
+     * @return 角色信息
+     */
     @RequiresPermissions("admin:role:read")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "角色详情")
     @GetMapping("/read")
@@ -91,6 +114,12 @@ public class AdminRoleController {
         return null;
     }
 
+    /**
+     * 新增角色
+     *
+     * @param role 角色信息，必填字段：name，名称不能重复
+     * @return 新增后的角色信息
+     */
     @RequiresPermissions("admin:role:create")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "角色添加")
     @PostMapping("/create")
@@ -109,6 +138,12 @@ public class AdminRoleController {
         return ResponseUtil.ok(role);
     }
 
+    /**
+     * 编辑角色
+     *
+     * @param role 角色信息，必填字段：id、name
+     * @return 编辑结果
+     */
     @RequiresPermissions("admin:role:update")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "角色编辑")
     @PostMapping("/update")
@@ -122,6 +157,12 @@ public class AdminRoleController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 删除角色，若该角色下仍存在管理员则拒绝删除
+     *
+     * @param role 角色信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:role:delete")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "角色删除")
     @PostMapping("/delete")
@@ -177,9 +218,10 @@ public class AdminRoleController {
     }
 
     /**
-     * 管理员的权限情况
+     * 查询角色的权限分配情况
      *
-     * @return 系统所有权限列表、角色权限、管理员已分配权限
+     * @param roleId 角色ID
+     * @return 系统全部权限 systemPermissions、该角色已分配权限 assignedPermissions、当前管理员权限 curPermissions
      */
     @RequiresPermissions("admin:role:permission:get")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "权限详情")
@@ -216,10 +258,10 @@ public class AdminRoleController {
 
 
     /**
-     * 更新管理员的权限
+     * 更新角色的权限，先删除该角色的旧权限再写入新权限，超级管理员角色不允许变更
      *
-     * @param body
-     * @return
+     * @param body 请求内容，JSON 格式：{"roleId": 1, "permissions": ["admin:ad:list"]}
+     * @return 更新结果
      */
     @RequiresPermissions("admin:role:permission:update")
     @RequiresPermissionsDesc(menu = {"系统管理", "角色管理"}, button = "权限变更")

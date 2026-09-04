@@ -17,6 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * 用户搜索历史管理
+ */
 @RestController
 @RequestMapping("/admin/history")
 public class AdminHistoryController {
@@ -25,6 +28,17 @@ public class AdminHistoryController {
     @Autowired
     private LitemallSearchHistoryService searchHistoryService;
 
+    /**
+     * 查询用户搜索历史列表
+     *
+     * @param userId  用户ID
+     * @param keyword 搜索关键字，支持模糊匹配
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 搜索历史列表及分页信息
+     */
     @RequiresPermissions("admin:history:list")
     @RequiresPermissionsDesc(menu = {"用户管理", "搜索历史"}, button = "查询")
     @GetMapping("/list")

@@ -26,6 +26,9 @@ import java.util.Map;
 
 import static org.linlinjava.litemall.admin.util.AdminResponseCode.NOTICE_UPDATE_NOT_ALLOWED;
 
+/**
+ * 通知管理
+ */
 @RestController
 @RequestMapping("/admin/notice")
 @Validated
@@ -39,6 +42,17 @@ public class AdminNoticeController {
     @Autowired
     private LitemallNoticeAdminService noticeAdminService;
 
+    /**
+     * 查询通知列表
+     *
+     * @param title   通知标题，支持模糊匹配
+     * @param content 通知内容，支持模糊匹配
+     * @param page    页码，默认 1
+     * @param limit   每页条数，默认 10
+     * @param sort    排序字段，默认 add_time
+     * @param order   排序方式，asc 或 desc，默认 desc
+     * @return 通知列表及分页信息
+     */
     @RequiresPermissions("admin:notice:list")
     @RequiresPermissionsDesc(menu = {"系统管理", "通知管理"}, button = "查询")
     @GetMapping("/list")
@@ -65,6 +79,12 @@ public class AdminNoticeController {
         return admin.getId();
     }
 
+    /**
+     * 新增通知，创建成功后会为每个管理员生成一条通知记录
+     *
+     * @param notice 通知信息，必填字段：title
+     * @return 新增后的通知信息
+     */
     @RequiresPermissions("admin:notice:create")
     @RequiresPermissionsDesc(menu = {"推广管理", "通知管理"}, button = "添加")
     @PostMapping("/create")
@@ -88,6 +108,12 @@ public class AdminNoticeController {
         return ResponseUtil.ok(notice);
     }
 
+    /**
+     * 查询通知详情，同时返回各管理员的阅读情况
+     *
+     * @param id 通知ID
+     * @return 通知信息 notice 以及管理员通知记录 noticeAdminList
+     */
     @RequiresPermissions("admin:notice:read")
     @RequiresPermissionsDesc(menu = {"推广管理", "通知管理"}, button = "详情")
     @GetMapping("/read")
@@ -100,6 +126,12 @@ public class AdminNoticeController {
         return ResponseUtil.ok(data);
     }
 
+    /**
+     * 编辑通知，已有人阅读过的通知不允许再编辑
+     *
+     * @param notice 通知信息，必填字段：id、title
+     * @return 编辑后的通知信息
+     */
     @RequiresPermissions("admin:notice:update")
     @RequiresPermissionsDesc(menu = {"推广管理", "通知管理"}, button = "编辑")
     @PostMapping("/update")
@@ -128,6 +160,12 @@ public class AdminNoticeController {
         return ResponseUtil.ok(notice);
     }
 
+    /**
+     * 删除通知，同时删除管理员的通知记录
+     *
+     * @param notice 通知信息，必填字段：id
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:notice:delete")
     @RequiresPermissionsDesc(menu = {"推广管理", "通知管理"}, button = "删除")
     @PostMapping("/delete")
@@ -139,6 +177,12 @@ public class AdminNoticeController {
         return ResponseUtil.ok();
     }
 
+    /**
+     * 批量删除通知，同时删除管理员的通知记录
+     *
+     * @param body 请求内容，JSON 格式：{"ids": [1, 2, 3]}
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:notice:batch-delete")
     @RequiresPermissionsDesc(menu = {"推广管理", "通知管理"}, button = "批量删除")
     @PostMapping("/batch-delete")

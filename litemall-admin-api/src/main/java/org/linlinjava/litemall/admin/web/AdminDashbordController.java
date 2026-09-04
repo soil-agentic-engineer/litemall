@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 首页仪表盘
+ */
 @RestController
 @RequestMapping("/admin/dashboard")
 @Validated
@@ -31,6 +34,11 @@ public class AdminDashbordController {
     @Autowired
     private LitemallOrderService orderService;
 
+    /**
+     * 查询首页汇总数据
+     *
+     * @return 用户总数 userTotal、商品总数 goodsTotal、货品总数 productTotal、订单总数 orderTotal
+     */
     @GetMapping("")
     public Object info() {
         int userTotal = userService.count();

@@ -15,5 +15,8 @@ logging:
     org.linlinjava.litemall.admin:  DEBUG
     org.linlinjava.litemall:  ERROR
 
+
+springdoc.swagger-ui.path: /doc.html
+
 swagger:
   production: false

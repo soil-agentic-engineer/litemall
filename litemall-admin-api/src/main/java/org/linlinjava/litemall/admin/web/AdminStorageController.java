@@ -20,6 +20,9 @@ import javax.validation.constraints.NotNull;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * 对象存储管理
+ */
 @RestController
 @RequestMapping("/admin/storage")
 @Validated
@@ -31,6 +34,17 @@ public class AdminStorageController {
     @Autowired
     private LitemallStorageService litemallStorageService;
 
+    /**
+     * 查询对象存储文件列表
+     *
+     * @param key   文件的对象键，支持模糊匹配
+     * @param name  文件名称，支持模糊匹配
+     * @param page  页码，默认 1
+     * @param limit 每页条数，默认 10
+     * @param sort  排序字段，默认 add_time
+     * @param order 排序方式，asc 或 desc，默认 desc
+     * @return 存储文件列表及分页信息
+     */
     @RequiresPermissions("admin:storage:list")
     @RequiresPermissionsDesc(menu = {"系统管理", "对象存储"}, button = "查询")
     @GetMapping("/list")
@@ -43,6 +57,13 @@ public class AdminStorageController {
         return ResponseUtil.okList(storageList);
     }
 
+    /**
+     * 上传文件到对象存储
+     *
+     * @param file 上传的文件，表单字段名 file，Content-Type 为 multipart/form-data
+     * @return 上传后的存储对象信息
+     * @throws IOException 读取上传文件流失败时抛出
+     */
     @RequiresPermissions("admin:storage:create")
     @RequiresPermissionsDesc(menu = {"系统管理", "对象存储"}, button = "上传")
     @PostMapping("/create")
@@ -53,6 +74,12 @@ public class AdminStorageController {
         return ResponseUtil.ok(litemallStorage);
     }
 
+    /**
+     * 查询对象存储文件详情
+     *
+     * @param id 存储对象ID
+     * @return 存储对象信息
+     */
     @RequiresPermissions("admin:storage:read")
     @RequiresPermissionsDesc(menu = {"系统管理", "对象存储"}, button = "详情")
     @PostMapping("/read")
@@ -64,6 +91,12 @@ public class AdminStorageController {
         return ResponseUtil.ok(storageInfo);
     }
 
+    /**
+     * 编辑对象存储文件信息，可修改 name、type 等字段
+     *
+     * @param litemallStorage 存储对象信息，必填字段：id
+     * @return 编辑后的存储对象信息
+     */
     @RequiresPermissions("admin:storage:update")
     @RequiresPermissionsDesc(menu = {"系统管理", "对象存储"}, button = "编辑")
     @PostMapping("/update")
@@ -74,6 +107,12 @@ public class AdminStorageController {
         return ResponseUtil.ok(litemallStorage);
     }
 
+    /**
+     * 删除对象存储文件，同时删除存储服务上的文件
+     *
+     * @param litemallStorage 存储对象信息，必填字段：key
+     * @return 删除结果
+     */
     @RequiresPermissions("admin:storage:delete")
     @RequiresPermissionsDesc(menu = {"系统管理", "对象存储"}, button = "删除")
     @PostMapping("/delete")
